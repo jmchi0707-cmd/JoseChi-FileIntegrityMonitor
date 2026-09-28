@@ -1,0 +1,5 @@
+1- Figure out what pathlib does
+2- figure out how to use .rglob
+3- figure out how to use json files
+4- how to hash an entire directory and store the hashed versions within a json file
+5- make sure the json file is put in the correct directory

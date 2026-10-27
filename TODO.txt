@@ -1,5 +1,24 @@
-1- Figure out what pathlib does
-2- figure out how to use .rglob
-3- figure out how to use json files
-4- how to hash an entire directory and store the hashed versions within a json file
-5- make sure the json file is put in the correct directory
+
+1- Find out how to save previously used directories to use their baseline
+and for user convenience. Make sure to keep time stamp of when baseline was created
+2- Use JSON files with key-value pairs to save the file path as the key and
+the hash as the value
+3- Compare baseline and new hash to detect changes and report if change detected
+
+Topics to research:
+1- JSON files
+2- JSON snapshots
+3- stableIDs
+4- tkinter
+I'd like to make a json file which holds the monitor directory paths
+ as saves and has time stamps for users to select and choose either to
+  check baseline compared to new or replace baseline. Once they select
+   a baseline to check then we'll use the key of the key-value pair of
+    the baseline they selected to check a folder containing multiple
+     JSON files each containing the hash of an entire directory
+
+Layers:
+registry.json - holds previously saved directories
+
+1- Ask if wanting to check previously snapped directory or monitor new directory
+if its a new user

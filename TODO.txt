@@ -8,8 +8,11 @@ the hash as the value
 Topics to research:
 1- JSON files
 2- JSON snapshots
-3- stableIDs
-4- tkinter
+3- stableIDs?
+4- Registry Design Pattern
+5- Alphabetical Order sorting for JSON
+6- Alphabetical Order binary search
+7- tkinter
 I'd like to make a json file which holds the monitor directory paths
  as saves and has time stamps for users to select and choose either to
   check baseline compared to new or replace baseline. Once they select
@@ -18,7 +21,21 @@ I'd like to make a json file which holds the monitor directory paths
      JSON files each containing the hash of an entire directory
 
 Layers:
-registry.json - holds previously saved directories
+registry.json - holds previously saved directories through a JSON file which uses object lists and list comprehension
+to store values to do with every directory. These values that are stored are:
+name- Name of the directory
+path- path of the folder
+collective_hash - sum of all the hashes of all the files in the folder/directory (This is hopefully helpful for a little
+optimization so we don't have to check the entire directory again to see if any one file changed we can just compare the
+total hash of the baseline to the total hash to the total hash of the snapshot to save time if they are the same instead
+of searching for a discrepancy one by one)
+
+
+
+
+
+
+
 
 1- Ask if wanting to check previously snapped directory or monitor new directory
 if its a new user

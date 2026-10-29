@@ -1,7 +1,10 @@
 import hashlib
 import json
 from contextlib import nullcontext
+from operator import truediv
 from pathlib import Path
+from time import sleep
+
 script_directory_path =  Path(__file__).resolve().parent
 """
 Function: Used to determine whether this is the first time program is opened.
@@ -26,7 +29,8 @@ nothing
 
 """
 def start_up():
-    registry_directory = script_directory_path / "registry" / ".json"
+
+    registry_directory = script_directory_path / "registry.json"
     if registry_directory.is_file():
         if check_empty_file(registry_directory):
             print("No saves detected")
@@ -34,6 +38,7 @@ def start_up():
     else:
         print("New User Detected")
         print("Creating registry.json")
+        registry_directory.touch()
 """
 Function:
 Checks if an file from a file path is empty or not
@@ -53,37 +58,71 @@ True - File is empty
 False - File has content
 
 """
-def check_empty_file(file_path)-> bool:
-    if file_path is None:
-        raise ValueError("file_path cannot be empty")
-    if not isinstance(file_path, Path) and not isinstance(file_path, str):
-        raise TypeError(f"Path argument is not a file: {file_path}")
-    #turns str into usable path object
-    if isinstance(file_path, str):
-        file_path = Path(file_path)
 
-    if file_path.is_file():
-        if file_path.stat().st_size == 0:
-            return True
-        else:
-            return False
+
+
+def check_empty_file(file_path)-> bool:
+    file_path = check_path_validity(file_path)
+    if file_path.stat().st_size == 0:
+        return True
     else:
-        raise FileNotFoundError(f"Path leads to no file")
+        return False
+
 
 
 
 #methods we probably gonna need
 """
-
+returns: A dictionary which contains the total_Hash and the hashes for every file stored through key-value pairs
 """
-def scan_directory():
-    return nullcontext
+def check_path_validity(choice: str,path):
+    if path is None or path == "":
+        raise ValueError("path cannot be empty")
+
+    if not isinstance(path, Path) and not isinstance(path, str):
+        raise TypeError(f"Path argument is not a valid path: {path}")
+
+    if not choice == "dir" and not choice == "file":
+        raise ValueError("Choice is not a valid option: Either dir or file")
+
+    if isinstance(path, str):
+        path = Path(path)
+
+    if path.exists():
+        if choice == "dir":
+            if path.is_dir():
+                return path
+            else:
+                raise FileExistsError("Path leads to a file")
+        else:
+            if path.is_file():
+                return path
+            else:
+                raise IsADirectoryError("Path leads to Directory")
+    else:
+        raise FileNotFoundError("Path leads to neither Directory or File")
+def scan_directory(dir_path):
+    if dir_path is None:
+        raise ValueError("dir_path cannot be empty")
+    if not isinstance(dir_path, Path) and not isinstance(dir_path, str):
+        raise TypeError(f"dir path argument is not a potential path: {dir_path}")
+    #turns str into usable path object
+    if isinstance(dir_path, str):
+        dir_path = Path(dir_path)
+    if not dir_path.is_dir():
+        raise NotADirectoryError("The path is not a directory")
+
+
+    return None
 def save_base_line():
-    return nullcontext
+    return None
 def load_read_base_line():
-    return nullcontext
+    return None
 def compare_base_line():
-    return nullcontext
+    return None
+
+
+
 
 
 

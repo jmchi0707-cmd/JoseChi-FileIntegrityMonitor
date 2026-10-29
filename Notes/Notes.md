@@ -9,6 +9,8 @@ https://docs.python.org/3/library/pathlib.html#
 
 https://docs.python.org/3/library/hashlib.html
 
+https://www.w3resource.com/JSON/structures.php
+           
 ### Looping an entire Directory and hashing and printing each file
 ```python
 monitor_directory_path = Path(str(input("Input path of Directory to Monitor: ")))
@@ -25,5 +27,37 @@ Two different hashes one with **test.txt** being empty and having 12321
 ### How to concatenate an existing path
 ```python
 #This creates the path to a new file for an already existing directory
-new_file_path = directory_path / "coolNewFile" / ".txt"
+new_file_path = directory_path / "coolNewFile.txt"
 ```
+### JSON Learning
+
+#### JSON file using list of objects
+```json
+{
+  "employees": [
+    {"id": 1, "name":  "Alice"},
+    {"id": 2, "name":  "Todd"}
+  ]
+}
+```
+#### This should demonstrate some things for python dictionaries which will help for JSON handling
+```python
+def test():
+    data = {
+    "employees": [
+        {"id": 1, "name":  "Alice"},
+        {"id": 2, "name":  "Todd"}
+    ]
+    }
+    #prints first list
+    print(data.get("employees")[0])
+    #prints first list's id value
+    print(data.get("employees")[0].get("id"))
+    #prints the ID value for every object in object list
+    for object in data.get("employees"):
+        print(object.get("id"))
+    #adds another object to the object list 
+    data.get("employees").append({"id": 3, "name": "Bobby"})
+    print(data.get("employees"))
+```
+https://stackoverflow.com/questions/49099565/accessing-a-list-contained-in-a-json-object-with-python

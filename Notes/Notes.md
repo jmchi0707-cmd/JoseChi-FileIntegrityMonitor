@@ -1,4 +1,13 @@
 # Bunch of random notes
+###Important documentation
+
+https://docs.python.org/3/builtins/exceptions.html
+
+https://docs.python.org/3/library/os.html#os.stat_result
+
+https://docs.python.org/3/library/pathlib.html#
+
+https://docs.python.org/3/library/hashlib.html
 
 ### Looping an entire Directory and hashing and printing each file
 ```python

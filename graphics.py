@@ -42,7 +42,9 @@ def application():
     root.grid_rowconfigure(2, weight=1)
     root.grid_columnconfigure(0, weight=1)
 
-    # Handlers
+    # Updaters
+    def update_list():
+
     def handle_add():
         baselines.append(ttk.Label(frames[2],text="Baseline"))
         baselines[len(baselines)-1].pack()
@@ -50,6 +52,10 @@ def application():
     def handle_remove():
         temp = baselines.pop()
         temp.destroy()
+    def handle_next():
+
+    def handle_prev():
+
     def handle_folder_path_get():
         """
         HANDLE FOLDER PATH METHOD:

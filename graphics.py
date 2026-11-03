@@ -7,7 +7,7 @@ from tkinter import ttk
 from tkinter import filedialog
 import random
 
-# Test Method and 
+# Test Method
 def test():
     """
     TEST METHOD:
@@ -28,6 +28,7 @@ def application():
     # Important Variables
     file_path_storage = {}
     frames = []
+
     # Window setup
     print("Appstart")
     root = Tk()

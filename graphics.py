@@ -5,6 +5,7 @@
 from tkinter import *
 from tkinter import ttk
 from tkinter import filedialog
+import json
 import random
 
 # Test Method
@@ -26,8 +27,9 @@ def application():
     Handles all the application setup and logic
     """
     # Important Variables
-    file_path_storage = {}
+    folder_path_storage = {}
     frames = []
+    baselines = []
 
     # Window setup
     print("Appstart")
@@ -41,31 +43,39 @@ def application():
     root.grid_columnconfigure(0, weight=1)
 
     # Handlers
-    def handle_filepath_get():
+    def handle_add():
+        baselines.append(ttk.Label(frames[2],text="Baseline"))
+        baselines[len(baselines)-1].pack()
+
+    def handle_remove():
+        temp = baselines.pop()
+        temp.destroy()
+    def handle_folder_path_get():
         """
-        HANDLE FILEPATH METHOD:
-        This method handles the filepath when picked with open function file explorer
-        One a file is picked it will save the path in the file_path_storage
+        HANDLE FOLDER PATH METHOD:
+        This method handles the folder path when picked with open function file explorer
+        Once a folder is picked it will save the path in the folder_path_storage
         """
-        path = filedialog.askopenfilename()
+        path = filedialog.askdirectory()
         if path:
-            file_path_storage["path"] = path
-            status_label.config(text=f"{path}")
-            print(f"Variable updated securely: {file_path_storage['path']}")
+            folder_path_storage["path"] = path
+            path = str(path).split("/")[::-1]
+            status_label.config(text=f"{path[0]}")
+            print(f"Variable updated securely: {folder_path_storage['path']}")
         else:
             status_label.config(text=f"None")
 
     # Style setup
-    style = ttk.Style()
-    style.configure("status.TLabel", foreground="white", background="black")
-    style.configure("status2.TLabel", foreground="#0FFF50", background="black")
-    style.configure("retrocolor.TFrame", foreground="white", background="black")
+    #style = ttk.Style()
+    #style.configure("status.TLabel", foreground="white", background="black")
+    #style.configure("status2.TLabel", foreground="#0FFF50", background="black")
+    #style.configure("retrocolor.TFrame", foreground="white", background="black")
 
     # Menubar Setup
     menubar = Menu(root)    # Apply Menu to the root window
     file_menu = Menu(menubar, tearoff=0)    # Apply menu items to the menubar
     file_menu.add_command(label="New")  # Add a menu item named "New"
-    file_menu.add_command(label="Open", command=handle_filepath_get)    # Adda menut item named "Open" with logic
+    file_menu.add_command(label="Open Folder", command=handle_folder_path_get)    # Adda menut item named "Open" with logic
     file_menu.add_separator()
     file_menu.add_command(label="Save")
     file_menu.add_command(label="Save as")
@@ -76,22 +86,29 @@ def application():
     
     # Frame setup
     frames.append(ttk.Frame(root, padding=10))
-    frames.append(ttk.Frame(root, padding=10, style="status.TLabel"))
-    frames.append(ttk.Frame(root, padding=10, style="retrocolor.TFrame"))
+    frames.append(ttk.Frame(root, padding=10, relief= "groove", style = ""))
+    frames.append(ttk.Frame(root, padding=10))
     for index, frame in enumerate(frames):
         frame.grid(row=index, column=0, sticky="nsew", padx=0, pady=0)
 
-    label = ttk.Label(frames[1], text="File Selected:", style="status.TLabel")
-    status_label = ttk.Label(frames[1], text="None", style="status2.TLabel")
+    label = ttk.Label(frames[1], text="Folder Selected:")
+    status_label = ttk.Label(frames[1], text="None")
     label.pack(side=LEFT, fill=BOTH, expand=False)
     status_label.pack(side=LEFT, fill=BOTH, expand=True)
 
-    for posY in range(2):
-        for posX in range(4):
-            button = ttk.Button( frames[2],text = f"Button{posX}", command=test, style="")
-            button.grid(row=posY, column=posX, sticky="nsew", padx=10, pady=10)
-            frames[2].grid_rowconfigure(posY, weight=1)
-            frames[2].grid_columnconfigure(posX, weight=1)
+    #for posY in range(2):
+    #for posX in range(4):
+    buttonNext = ttk.Button( frames[1],text = "Next", command=test)
+    buttonNext.pack(side=LEFT, expand=False)
+    buttonPrev = ttk.Button( frames[1],text = "Prev", command=test)
+    buttonPrev.pack(side=LEFT, expand=False)
+    buttonAdd = ttk.Button( frames[1],text = "Add", command=handle_add)
+    buttonAdd.pack(side=LEFT, expand=False)
+    buttonSub = ttk.Button( frames[1],text = "Remove", command=handle_remove)
+    buttonSub.pack(side=LEFT, expand=False)
+    #button.grid(row=posY, column=posX, sticky="nsew", padx=10, pady=10)
+    #frames[2].grid_rowconfigure(posY, weight=1)
+    #frames[2].grid_columnconfigure(posX, weight=1)
     
     # Start Application
     root.mainloop()

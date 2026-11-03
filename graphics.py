@@ -9,6 +9,10 @@ import random
 
 # Test Method and 
 def test():
+    """
+    TEST METHOD:
+    A simple method to test features that have any actions such as buttons
+    """
     RED = "\033[31m"
     GREEN = "\033[32m"
     YELLOW = "\033[33m"
@@ -16,8 +20,11 @@ def test():
     print(f"{random.choice([RED,GREEN,YELLOW])}Test{RESET}")
 
 # Starts the application creation process
-def start_app():
-   
+def application():
+    """
+    APPLICATION METHOD:
+    Handles all the application setup and logic
+    """
     # Important Variables
     file_path_storage = {}
     frames = []
@@ -34,6 +41,11 @@ def start_app():
 
     # Handlers
     def handle_filepath_get():
+        """
+        HANDLE FILEPATH METHOD:
+        This method handles the filepath when picked with open function file explorer
+        One a file is picked it will save the path in the file_path_storage
+        """
         path = filedialog.askopenfilename()
         if path:
             file_path_storage["path"] = path
@@ -49,10 +61,10 @@ def start_app():
     style.configure("retrocolor.TFrame", foreground="white", background="black")
 
     # Menubar Setup
-    menubar = Menu(root)
-    file_menu = Menu(menubar, tearoff=0)
-    file_menu.add_command(label="New")
-    file_menu.add_command(label="Open", command=handle_filepath_get)
+    menubar = Menu(root)    # Apply Menu to the root window
+    file_menu = Menu(menubar, tearoff=0)    # Apply menu items to the menubar
+    file_menu.add_command(label="New")  # Add a menu item named "New"
+    file_menu.add_command(label="Open", command=handle_filepath_get)    # Adda menut item named "Open" with logic
     file_menu.add_separator()
     file_menu.add_command(label="Save")
     file_menu.add_command(label="Save as")
@@ -83,6 +95,6 @@ def start_app():
     # Start Application
     root.mainloop()
 def main():
-    start_app()
+    application()
 
 main()

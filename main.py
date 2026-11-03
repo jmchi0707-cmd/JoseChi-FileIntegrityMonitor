@@ -1,7 +1,5 @@
 import hashlib
 import json
-from contextlib import nullcontext
-from operator import truediv
 from pathlib import Path
 from time import sleep
 
@@ -62,7 +60,7 @@ False - File has content
 
 
 def check_empty_file(file_path)-> bool:
-    file_path = check_path_validity(file_path)
+    file_path = check_path_validity("file",file_path)
     if file_path.stat().st_size == 0:
         return True
     else:
@@ -71,9 +69,24 @@ def check_empty_file(file_path)-> bool:
 
 
 
-#methods we probably gonna need
+
 """
-returns: A dictionary which contains the total_Hash and the hashes for every file stored through key-value pairs
+Function: 
+Used to validate whether a path object or string is a directory or file depending on choice
+
+args:
+choice - determines whether validating for a directory or file
+path - the path that is meant ot be validated
+
+Errors:
+ValueError - Raised when the path arg is empty or choice isn't "dir" or "file"
+TypeError - Raised when path isn't a Path object or String
+FileExistsError - Raised when choice is dir and path leads to a valid file
+IsADirectoryError - Raised when choice is file and path leads to a valid directory
+FileNotFoundError - When choice is a valid input and path is a valid data type and input but path leads 
+to neither a file or directory.
+
+returns: a path object that is valid to the choice given
 """
 def check_path_validity(choice: str,path):
     if path is None or path == "":
@@ -101,23 +114,59 @@ def check_path_validity(choice: str,path):
                 raise IsADirectoryError("Path leads to Directory")
     else:
         raise FileNotFoundError("Path leads to neither Directory or File")
-def scan_directory(dir_path):
-    if dir_path is None:
-        raise ValueError("dir_path cannot be empty")
-    if not isinstance(dir_path, Path) and not isinstance(dir_path, str):
-        raise TypeError(f"dir path argument is not a potential path: {dir_path}")
-    #turns str into usable path object
-    if isinstance(dir_path, str):
-        dir_path = Path(dir_path)
-    if not dir_path.is_dir():
-        raise NotADirectoryError("The path is not a directory")
 
 
+
+"""
+Function: Goes through an entire directory and returns its hashes
+
+args: dir_path - holds the path for the directory to be hashed
+holds the path of the directory that you want to hash
+
+Errors:
+
+returns: a dictionary with at the top with the collective-hash. key being the relative path and the value being the hash key-value pairs 
+"""
+def hash_directory(dir_path):
+    dir_path = check_path_validity("dir",dir_path)
+
+
+
+"""
+Function: Saves to registry the object that has the name,path,and JSON Snapshot location for the wanted directory
+also creates the snapshot which holds the collective hash, timestamp, and individual hashes of every file within that directory
+args:
+hashes: holds the dictionary which has the paths and hashes of the files in the dictionary
+dir_path: holds the path to the dir
+
+
+Errors:
+
+returns:
+nothing
+"""
+def save_base_line(hashes: dict):
     return None
-def save_base_line():
-    return None
+"""
+Function:
+Reads the baseline of the selected path and idk
+args:
+
+returns:
+
+"""
 def load_read_base_line():
     return None
+"""
+Function:Compares a snapshot file to the base_line 
+
+args:
+
+
+returns: 
+
+whether the two hashes are equal and return a dictionary of which files no longer equal their previous baseline hashes
+"""
 def compare_base_line():
     return None
 

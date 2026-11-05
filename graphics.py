@@ -8,6 +8,8 @@ from tkinter import filedialog
 import json
 import random
 
+
+    
 # Test Method
 def test():
     """
@@ -28,7 +30,7 @@ def application():
     """
     # Important Variables
     folder_path_storage = {}
-    frames = []
+    displays = []
     baselines = []
 
     # Window setup
@@ -37,39 +39,113 @@ def application():
     print("Root created")
     root.title("File Integrity Monitor")
     root.geometry("500x320")
-    root.grid_rowconfigure(0, weight=1)
+    root.grid_rowconfigure(0, weight=0)
     root.grid_rowconfigure(1, weight=0)
-    root.grid_rowconfigure(2, weight=1)
+    root.grid_rowconfigure(2, weight=0)
+    root.grid_rowconfigure(3, weight=1)
     root.grid_columnconfigure(0, weight=1)
+    root.grid_columnconfigure(1, weight=0)
+
+    selectedCard = IntVar(value=-1)
+
+    # Style setup
+    style = ttk.Style()
+    style.configure("Custom.TRadiobutton", font=("Segoe UI", 14, "bold"))
+    style.configure("Custom.TLabel", font=("Segoe UI", 14, "bold"))
+    #style.configure("status.TLabel", foreground="white", background="black")
+    #style.configure("status2.TLabel", foreground="#0FFF50", background="black")
+    #style.configure("retrocolor.TFrame", foreground="white", background="black")
+
+    # Inner Class Objects
+    class CustomCard(ttk.Frame):
+        """
+        (CLASS) CUSTOM CARD:
+        Custom card for baselines
+        """
+        classAmount = 0
+        def __init__(self, parent, *args, **kwargs):
+            super().__init__(parent, *args, **kwargs)
+            self.columnconfigure(0, weight=1)
+            self.rowconfigure(0, weight=1)
+            radio = ttk.Radiobutton(self, text=f"({CustomCard.classAmount})PATH: ", value=CustomCard.classAmount, variable=selectedCard, style="Custom.TRadiobutton")
+            radio.pack(side=LEFT, anchor="w", expand=True)
+            CustomCard.increment()
+        
+        @classmethod
+        def increment(self):
+            CustomCard.classAmount += 1
+
+        @classmethod
+        def decrement(self):
+            CustomCard.classAmount -= 1
+            #label = ttk.Label(self, text="PATH: ")
+            #label.pack(side=LEFT, expand=True)
 
     # Updaters
     def update():
+        """
+        (METHOD) UPDATE:
+        Check JSON Files For Changes in Data and such
+        """
         print("update")
-        update()
 
-    def handle_add():
+    def onMouseWheel(event):
+        """
+        (METHOD) ON MOUSE WHEEL:
+        """
+        print("Mouse wheel moved")
+        canvas.yview_scroll(-int(event.delta / 120), "units")
+
+    def configureScrollRegion(event):
+        """
+        (METHOD) CONFIGURE SCROLL REGION:
+        """
+        print("Scroll region")
+        canvas.configure(scrollregion=canvas.bbox("all"))
+
+    def configureCanvasWidth(event):
+        """
+        (METHOD) CONFIGURE CANVAS WIDTH:
+        """
+        print("Canvas width")
+        canvas.itemconfigure(canvasWindow, width=event.width)
+
+    def addHandler():
+        """
+        (METHOD) ADD HANDLER:
+        """
         print("Add")
-        baselines.append(ttk.Label(frames[2],text="Baseline"))
-        baselines[len(baselines)-1].pack()
+        baselines.append(CustomCard(frameCanvas, relief="groove", borderwidth=2))
+        baselines[len(baselines)-1].pack(fill="x", expand=True)
         update()
 
-    def handle_remove():
+    def removeHandler():
+        """
+        (METHOD) REMOVE HANDLER:
+        """
         print("Remove")
         temp = baselines.pop()
+        CustomCard.decrement()
         temp.destroy()
         update()
 
-    def handle_next():
+    def nextHandler():
+        """
+        (METHOD) NEXT HANDLER:
+        """
         print("Next")
         update()
 
-    def handle_prev():
+    def prevHandler():
+        """
+        (METHOD) PREV HANDLER:
+        """
         print("Prev")
         update()
 
-    def handle_folder_path_get():
+    def folderGetHandler():
         """
-        HANDLE FOLDER PATH METHOD:
+        (METHOD) HANDLE FOLDER PATH METHOD:
         This method handles the folder path when picked with open function file explorer
         Once a folder is picked it will save the path in the folder_path_storage
         """
@@ -82,17 +158,13 @@ def application():
             print(f"Variable updated securely: {folder_path_storage['path']}")
         else:
             status_label.config(text=f"None")
-    # Style setup
-    #style = ttk.Style()
-    #style.configure("status.TLabel", foreground="white", background="black")
-    #style.configure("status2.TLabel", foreground="#0FFF50", background="black")
-    #style.configure("retrocolor.TFrame", foreground="white", background="black")
 
+    
     # Menubar Setup
     menubar = Menu(root)    # Apply Menu to the root window
     file_menu = Menu(menubar, tearoff=0)    # Apply menu items to the menubar
     file_menu.add_command(label="New")  # Add a menu item named "New"
-    file_menu.add_command(label="Open Folder", command=handle_folder_path_get)    # Adda menut item named "Open" with logic
+    file_menu.add_command(label="Open Folder", command=folderGetHandler)    # Adda menut item named "Open" with logic
     file_menu.add_separator()
     file_menu.add_command(label="Save")
     file_menu.add_command(label="Save as")
@@ -101,31 +173,54 @@ def application():
     menubar.add_cascade(label="File", menu=file_menu)
     root.config(menu=menubar)
     
-    # Frame setup
-    frames.append(ttk.Frame(root, padding=10))
-    frames.append(ttk.Frame(root, padding=10, relief= "groove", style = ""))
-    frames.append(ttk.Frame(root, padding=10))
-    for index, frame in enumerate(frames):
-        frame.grid(row=index, column=0, sticky="nsew", padx=0, pady=0)
+    # Display setup
+    frame1 = ttk.Frame(root, padding=10)
+    frame2 = ttk.Frame(root, padding=10, relief= "groove", style = "")
+    frame3 = ttk.Frame(root, padding=10, relief= "groove", style = "")
 
-    label = ttk.Label(frames[1], text="Folder Selected:")
-    status_label = ttk.Label(frames[1], text="None")
+    canvas = Canvas(root, highlightthickness=0)
+    scrollbarCanvas = ttk.Scrollbar(root, orient="vertical", command=canvas.yview)
+    canvas.configure(yscrollcommand=scrollbarCanvas.set)
+    scrollbarCanvas.grid(row=2, column=1, sticky="ns")
+    frameCanvas = ttk.Frame(canvas, padding=10)
+
+    for index, widget in enumerate([frame1,frame2,frame3,canvas]):
+        widget.grid(row=index, column=0, sticky="nsew", padx=0, pady=0)
+
+    canvasWindow = canvas.create_window((0,0), window=frameCanvas, anchor="nw")
+    frameCanvas.bind("<Configure>", configureScrollRegion)
+    canvas.bind("<Configure>", configureCanvasWidth)
+    canvas.bind_all("<MouseWheel>", onMouseWheel)
+    
+    # FRAME 1 CONTENT
+    label = ttk.Label(frame1, text="INFORMATION:", style="Custom.TLabel")
+    status_label = ttk.Label(frame1, text="None")
+    label.pack(fill=BOTH, expand=False)
+    status_label.pack(side=LEFT, fill=BOTH, expand=True)
+
+
+    # FRAME 2 CONTENT
+    #label = ttk.Label(frame2, text="OPERATIONS")
+    #label.pack(side=LEFT, fill=BOTH, expand=True)
+    #status_label.pack(side=LEFT, fill=BOTH, expand=True)
+
+    buttonNext = ttk.Button( frame2,text = "Check", command=nextHandler)
+    buttonPrev = ttk.Button( frame2,text = "Validate", command=prevHandler)
+    buttonAdd = ttk.Button( frame2,text = "Open", command=addHandler)
+    buttonSub = ttk.Button( frame2,text = "Delete", command=removeHandler)
+    
+    for widget in {buttonNext, buttonPrev, buttonAdd, buttonSub}:
+        widget.pack(side=LEFT, expand=True, anchor="center")
+    # FRAME 3 CONTENT
+    label = ttk.Label(frame3, text="Folder Selected:")
+    status_label = ttk.Label(frame3, text="None")
     label.pack(side=LEFT, fill=BOTH, expand=False)
     status_label.pack(side=LEFT, fill=BOTH, expand=True)
 
-    #for posY in range(2):
-    #for posX in range(4):
-    buttonNext = ttk.Button( frames[1],text = "Next", command=handle_next)
-    buttonNext.pack(side=LEFT, expand=False)
-    buttonPrev = ttk.Button( frames[1],text = "Prev", command=handle_prev)
-    buttonPrev.pack(side=LEFT, expand=False)
-    buttonAdd = ttk.Button( frames[1],text = "Add", command=handle_add)
+    buttonAdd = ttk.Button( frame3,text = "Add", command=addHandler)
     buttonAdd.pack(side=LEFT, expand=False)
-    buttonSub = ttk.Button( frames[1],text = "Remove", command=handle_remove)
+    buttonSub = ttk.Button( frame3,text = "Remove", command=removeHandler)
     buttonSub.pack(side=LEFT, expand=False)
-    #button.grid(row=posY, column=posX, sticky="nsew", padx=10, pady=10)
-    #frames[2].grid_rowconfigure(posY, weight=1)
-    #frames[2].grid_columnconfigure(posX, weight=1)
     
     # Start Application
     root.mainloop()

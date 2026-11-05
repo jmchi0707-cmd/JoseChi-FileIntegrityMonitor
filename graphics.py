@@ -92,6 +92,7 @@ def application():
     def onMouseWheel(event):
         """
         (METHOD) ON MOUSE WHEEL:
+        Allows the usage of the scroll wheel on the scrollbar
         """
         print("Mouse wheel moved")
         canvas.yview_scroll(-int(event.delta / 120), "units")
@@ -99,6 +100,7 @@ def application():
     def configureScrollRegion(event):
         """
         (METHOD) CONFIGURE SCROLL REGION:
+        Configures the scroll region when new elements are made
         """
         print("Scroll region")
         canvas.configure(scrollregion=canvas.bbox("all"))
@@ -106,6 +108,7 @@ def application():
     def configureCanvasWidth(event):
         """
         (METHOD) CONFIGURE CANVAS WIDTH:
+        Configures the canvas width when the pane is resized
         """
         print("Canvas width")
         canvas.itemconfigure(canvasWindow, width=event.width)
@@ -113,6 +116,7 @@ def application():
     def addHandler():
         """
         (METHOD) ADD HANDLER:
+        Handles the addition of a new baseline
         """
         print("Add")
         baselines.append(CustomCard(frameCanvas, relief="groove", borderwidth=2))
@@ -122,6 +126,7 @@ def application():
     def removeHandler():
         """
         (METHOD) REMOVE HANDLER:
+        Handles the remove of a baseline
         """
         print("Remove")
         temp = baselines.pop()
@@ -132,6 +137,7 @@ def application():
     def nextHandler():
         """
         (METHOD) NEXT HANDLER:
+
         """
         print("Next")
         update()
@@ -139,6 +145,7 @@ def application():
     def prevHandler():
         """
         (METHOD) PREV HANDLER:
+
         """
         print("Prev")
         update()

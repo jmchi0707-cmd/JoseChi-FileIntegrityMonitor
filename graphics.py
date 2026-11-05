@@ -43,18 +43,29 @@ def application():
     root.grid_columnconfigure(0, weight=1)
 
     # Updaters
-    def update_list():
+    def update():
+        print("update")
+        update()
 
     def handle_add():
+        print("Add")
         baselines.append(ttk.Label(frames[2],text="Baseline"))
         baselines[len(baselines)-1].pack()
+        update()
 
     def handle_remove():
+        print("Remove")
         temp = baselines.pop()
         temp.destroy()
+        update()
+
     def handle_next():
+        print("Next")
+        update()
 
     def handle_prev():
+        print("Prev")
+        update()
 
     def handle_folder_path_get():
         """
@@ -62,6 +73,7 @@ def application():
         This method handles the folder path when picked with open function file explorer
         Once a folder is picked it will save the path in the folder_path_storage
         """
+        print("Getting Folder")
         path = filedialog.askdirectory()
         if path:
             folder_path_storage["path"] = path
@@ -70,7 +82,6 @@ def application():
             print(f"Variable updated securely: {folder_path_storage['path']}")
         else:
             status_label.config(text=f"None")
-
     # Style setup
     #style = ttk.Style()
     #style.configure("status.TLabel", foreground="white", background="black")
@@ -104,9 +115,9 @@ def application():
 
     #for posY in range(2):
     #for posX in range(4):
-    buttonNext = ttk.Button( frames[1],text = "Next", command=test)
+    buttonNext = ttk.Button( frames[1],text = "Next", command=handle_next)
     buttonNext.pack(side=LEFT, expand=False)
-    buttonPrev = ttk.Button( frames[1],text = "Prev", command=test)
+    buttonPrev = ttk.Button( frames[1],text = "Prev", command=handle_prev)
     buttonPrev.pack(side=LEFT, expand=False)
     buttonAdd = ttk.Button( frames[1],text = "Add", command=handle_add)
     buttonAdd.pack(side=LEFT, expand=False)

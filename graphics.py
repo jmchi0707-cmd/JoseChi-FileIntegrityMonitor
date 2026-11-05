@@ -188,7 +188,7 @@ def application():
     canvas = Canvas(root, highlightthickness=0)
     scrollbarCanvas = ttk.Scrollbar(root, orient="vertical", command=canvas.yview)
     canvas.configure(yscrollcommand=scrollbarCanvas.set)
-    scrollbarCanvas.grid(row=2, column=1, sticky="ns")
+    scrollbarCanvas.grid(row=3, column=1, sticky="ns")
     frameCanvas = ttk.Frame(canvas, padding=10)
 
     for index, widget in enumerate([frame1,frame2,frame3,canvas]):

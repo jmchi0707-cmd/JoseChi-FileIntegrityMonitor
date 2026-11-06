@@ -1,5 +1,6 @@
 import hashlib
 import json
+from fileinput import close
 from pathlib import Path
 from time import sleep
 
@@ -31,6 +32,7 @@ def start_up():
     registry_directory = script_directory_path / "registry.json"
     if registry_directory.is_file():
         if check_empty_file(registry_directory):
+
             print("No saves detected")
         print("Existing Saves detected")
     else:
@@ -125,11 +127,32 @@ holds the path of the directory that you want to hash
 
 Errors:
 
-returns: a dictionary with at the top with the collective-hash. key being the relative path and the value being the hash key-value pairs 
+returns: a dictionary with at the end with the collective-hash. key being the relative path and the value being the hash key-value pairs 
 """
 def hash_directory(dir_path):
     dir_path = check_path_validity("dir",dir_path)
+    hasher = hashlib.sha256()
+    collective_hash = ""
+    hash_dictionary = {
 
+    }
+
+    for child in dir_path.iterdir():
+        if child.is_file():
+            with open(child,'rb') as file:
+                while True:
+                    data = file.read(65536)
+                    if not data:
+                        break
+                    hasher.update(data)
+            child_hash = hasher.hexdigest()
+            hash_dictionary[str(child.relative_to(dir_path))] = child_hash
+            collective_hash += child_hash
+    hash_dictionary["collective_hash"] = collective_hash
+    return hash_dictionary
+
+
+print(hash_directory(Path(str(r"C:\Users\jmchi\PycharmProjects\File Integrity Monitor\Testing"))))
 
 
 """
@@ -160,7 +183,7 @@ def load_read_base_line():
 """
 Function:Compares a snapshot file to the base_line 
 
-args:
+args: 
 
 
 returns: 

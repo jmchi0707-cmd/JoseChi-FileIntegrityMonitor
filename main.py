@@ -5,6 +5,7 @@ from pathlib import Path
 from time import sleep
 
 script_directory_path =  Path(__file__).resolve().parent
+registry_directory = script_directory_path / "registry.json"
 """
 Function: Used to determine whether this is the first time program is opened.
 This is determined by checking whether registry.json exists. This file holds
@@ -28,17 +29,23 @@ nothing
 
 """
 def start_up():
-
-    registry_directory = script_directory_path / "registry.json"
     if registry_directory.is_file():
         if check_empty_file(registry_directory):
-
             print("No saves detected")
         print("Existing Saves detected")
     else:
         print("New User Detected")
         print("Creating registry.json")
+
+        registry = {
+            "directories": [
+
+            ]
+        }
         registry_directory.touch()
+        with open(registry_directory, "w") as file:
+            json.dump(registry,file,indent=4, )
+
 """
 Function:
 Checks if an file from a file path is empty or not
@@ -58,15 +65,15 @@ True - File is empty
 False - File has content
 
 """
-
-
-
-def check_empty_file(file_path)-> bool:
+def check_empty_file(file_path):
     file_path = check_path_validity("file",file_path)
     if file_path.stat().st_size == 0:
         return True
     else:
         return False
+
+
+
 
 
 
@@ -152,7 +159,7 @@ def hash_directory(dir_path):
     return hash_dictionary
 
 
-print(hash_directory(Path(str(r"C:\Users\jmchi\PycharmProjects\File Integrity Monitor\Testing"))))
+# print(hash_directory(Path(str(r"C:\Users\jmchi\PycharmProjects\File Integrity Monitor\Testing"))))
 
 
 """
@@ -168,7 +175,8 @@ Errors:
 returns:
 nothing
 """
-def save_base_line(hashes: dict):
+def save_base_line(hashes: dict, dir_path):
+
     return None
 """
 Function:
@@ -197,7 +205,9 @@ def compare_base_line():
 
 
 
-
+# start_up()
+# sleep(15)
+# registry_directory.unlink()
 
 
 

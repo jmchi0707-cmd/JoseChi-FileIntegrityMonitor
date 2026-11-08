@@ -1,11 +1,12 @@
 import hashlib
 import json
-from fileinput import close
+from datetime import datetime
 from pathlib import Path
 from time import sleep
 
 script_directory_path =  Path(__file__).resolve().parent
 registry_directory = script_directory_path / "registry.json"
+snapshot_directory = script_directory_path / "snapshots"
 """
 Function: Used to determine whether this is the first time program is opened.
 This is determined by checking whether registry.json exists. This file holds
@@ -43,8 +44,12 @@ def start_up():
             ]
         }
         registry_directory.touch()
-        with open(registry_directory, "w") as file:
+        with open(registry_directory, "w", encoding="utf-8") as file:
             json.dump(registry,file,indent=4, )
+    if not snapshot_directory.is_dir():
+        print("snapshot directory not detected")
+        print("Creating snapshot directory")
+        snapshot_directory.mkdir()
 
 """
 Function:
@@ -175,9 +180,39 @@ Errors:
 returns:
 nothing
 """
-def save_base_line(hashes: dict, dir_path):
+def save_new_base_line(dir_path):
+    dir_path = check_path_validity("dir", dir_path)
 
-    return None
+    if not check_baseline_exist(dir_path.name):
+        #makes snapshot_path object
+        snapshot_path = snapshot_directory / f"{dir_path.name}_snapshot.json"
+
+        with open("registry.json", "r", encoding="utf-8") as file:
+            registry = json.load(file)
+        new_baseline = {"name": str(dir_path.name), "path": str(dir_path), "JSON Snapshot": str(snapshot_path)}
+        registry.get("directories").append(new_baseline)
+        with open("registry.json", "w" , encoding="utf-8") as file:
+            json.dump(registry, file, indent=4)
+
+        snapshot = hash_directory(dir_path)
+        date_stats = datetime.now()
+        snapshot["time_stamp"] = str(date_stats)
+        snapshot_path.touch()
+        with open(snapshot_path, "w", encoding="utf-8") as file:
+            json.dump(snapshot,file,indent=4)
+
+    else:
+        raise LookupError("baseline already exist")
+
+
+def check_baseline_exist(dir_name:str):
+    with open("registry.json", "r", encoding="utf-8") as file:
+        registry = json.load(file)
+    for item in registry.get("directories"):
+        if item.get("name") == dir_name:
+            return True
+    else:
+            return False
 """
 Function:
 Reads the baseline of the selected path and idk
@@ -188,6 +223,12 @@ returns:
 """
 def load_read_base_line():
     return None
+def delete_base_line(dir_path):
+    return None
+def update_base_line(dir_path):
+    return None
+
+
 """
 Function:Compares a snapshot file to the base_line 
 
@@ -205,7 +246,8 @@ def compare_base_line():
 
 
 
-# start_up()
+start_up()
+save_new_base_line(r"C:\Users\jmchi\PycharmProjects\File Integrity Monitor\Testing")
 # sleep(15)
 # registry_directory.unlink()
 

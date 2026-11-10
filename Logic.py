@@ -259,7 +259,7 @@ def compare_base_line(dir_path):
 
 
 
-if  __name__ == "__main__":
+if  __name__ == "__Logic__":
     start_up()
     # save_new_base_line(r"C:\Users\jmchi\PycharmProjects\File Integrity Monitor\Testing")
     # sleep(15)

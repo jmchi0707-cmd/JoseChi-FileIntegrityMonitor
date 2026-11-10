@@ -97,7 +97,7 @@ def application():
 
         print("update")
 
-    def onMouseWheel(event):
+    def on_mouse_wheel(event):
         """
         (METHOD) ON MOUSE WHEEL:
         Allows the usage of the scroll wheel on the scrollbar
@@ -105,7 +105,7 @@ def application():
         print("Mouse wheel moved")
         canvas.yview_scroll(-int(event.delta / 120), "units")
 
-    def configureScrollRegion(event):
+    def config_scroll_region(event):
         """
         (METHOD) CONFIGURE SCROLL REGION:
         Configures the scroll region when new elements are made
@@ -121,7 +121,7 @@ def application():
         print("Canvas width")
         canvas.itemconfigure(canvasWindow, width=event.width)
 
-    def addHandler():
+    def add_handler():
         """
         (METHOD) ADD HANDLER:
         Handles the addition of a new baseline
@@ -144,7 +144,7 @@ def application():
         baselines[len(baselines)-1][0].pack(fill="x", expand=True)
         update()
 
-    def removeHandler():
+    def remove_handler():
         """
         (METHOD) REMOVE HANDLER:
         Handles the remove of a baseline
@@ -155,7 +155,7 @@ def application():
         temp[0].destroy()
         update()
 
-    def nextHandler():
+    def next_handler():
         """
         (METHOD) NEXT HANDLER:
 
@@ -163,7 +163,7 @@ def application():
         print("Next")
         update()
 
-    def prevHandler():
+    def prev_handler():
         """
         (METHOD) PREV HANDLER:
 
@@ -171,7 +171,7 @@ def application():
         print("Prev")
         update()
 
-    def folderGetHandler():
+    def folder_get_handler():
         """
         Currently Inoperable Due to Main being in a different branch
         (METHOD) HANDLE FOLDER PATH METHOD:
@@ -181,7 +181,11 @@ def application():
         print("Getting Folder...")
         path = None
         try:
-            path = check_path_validity(filedialog.askdirectory())
+            path = check_path_validity("dir",filedialog.askdirectory())
+            if check_baseline_exist(str(path.name)):
+                print("Already has this baseline")
+            else
+                print("Creating new baseline")
             # Add functionalit for baseline update
         except ValueError as e:
             print(e)
@@ -197,8 +201,8 @@ def application():
             print("Unknown Error has occurred")
         finally:
             status_label.config(text=f"{path if path else "None"}")
-        #if path:
-            #folder_path_storage["path"] = path
+#        if path:
+#            folder_path_storage["path"] = path
 #            rev_path = str(path).split("/")[::-1]
 #            status_label.config(text=f"{rev_path[0]}")
 #            print(f"Variable updated securely: {path}")
@@ -212,7 +216,7 @@ def application():
     menubar = Menu(root)    # Apply Menu to the root window
     file_menu = Menu(menubar, tearoff=0)    # Apply menu items to the menubar
     file_menu.add_command(label="New")  # Add a menu item named "New"
-    file_menu.add_command(label="Open Folder", command=folderGetHandler)    # Adda menut item named "Open" with logic
+    file_menu.add_command(label="Open Folder", command=folder_get_handler)    # Adda menut item named "Open" with logic
     file_menu.add_separator()
     file_menu.add_command(label="Save")
     file_menu.add_command(label="Save as")
@@ -236,9 +240,9 @@ def application():
         widget.grid(row=index, column=0, sticky="nsew", padx=0, pady=0)
 
     canvasWindow = canvas.create_window((0,0), window=frameCanvas, anchor="nw")
-    frameCanvas.bind("<Configure>", configureScrollRegion)
+    frameCanvas.bind("<Configure>", config_scroll_region)
     canvas.bind("<Configure>", configureCanvasWidth)
-    canvas.bind_all("<MouseWheel>", onMouseWheel)
+    canvas.bind_all("<MouseWheel>", on_mouse_wheel)
     
     # FRAME 1 CONTENT
     label = ttk.Label(frame1, text="INFORMATION:", style="Custom.TLabel")
@@ -252,10 +256,10 @@ def application():
     #label.pack(side=LEFT, fill=BOTH, expand=True)
     #status_label.pack(side=LEFT, fill=BOTH, expand=True)
 
-    buttonNext = ttk.Button( frame2,text = "Check", command=nextHandler)
-    buttonPrev = ttk.Button( frame2,text = "Validate", command=prevHandler)
-    buttonAdd = ttk.Button( frame2,text = "Open", command=addHandler)
-    buttonSub = ttk.Button( frame2,text = "Delete", command=removeHandler)
+    buttonNext = ttk.Button( frame2,text = "Check", command=next_handler)
+    buttonPrev = ttk.Button( frame2,text = "Validate", command=prev_handler)
+    buttonAdd = ttk.Button( frame2,text = "Open", command=add_handler)
+    buttonSub = ttk.Button( frame2,text = "Delete", command=remove_handler)
     
     for widget in {buttonNext, buttonPrev, buttonAdd, buttonSub}:
         widget.pack(side=LEFT, expand=True, anchor="center")
@@ -265,9 +269,9 @@ def application():
     label.pack(side=LEFT, fill=BOTH, expand=False)
     status_label.pack(side=LEFT, fill=BOTH, expand=True)
 
-    buttonAdd = ttk.Button( frame3,text = "Add", command=addHandler)
+    buttonAdd = ttk.Button( frame3,text = "Add", command=add_handler)
     buttonAdd.pack(side=LEFT, expand=False)
-    buttonSub = ttk.Button( frame3,text = "Remove", command=removeHandler)
+    buttonSub = ttk.Button( frame3,text = "Remove", command=remove_handler)
     buttonSub.pack(side=LEFT, expand=False)
     
     # Start Application

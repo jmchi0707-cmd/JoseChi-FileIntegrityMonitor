@@ -259,13 +259,13 @@ def compare_base_line(dir_path):
 
 
 
-
-# start_up()
-# save_new_base_line(r"C:\Users\jmchi\PycharmProjects\File Integrity Monitor\Testing")
-# sleep(15)
-# delete_base_line(r"C:\Users\jmchi\PycharmProjects\File Integrity Monitor\Testing")
-# sleep(15)
-# registry_directory.unlink()
+if  __name__ == "__main__":
+    start_up()
+    # save_new_base_line(r"C:\Users\jmchi\PycharmProjects\File Integrity Monitor\Testing")
+    # sleep(15)
+    # delete_base_line(r"C:\Users\jmchi\PycharmProjects\File Integrity Monitor\Testing")
+    # sleep(15)
+    # registry_directory.unlink()
 
 
 

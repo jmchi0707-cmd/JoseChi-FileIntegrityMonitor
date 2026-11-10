@@ -1,5 +1,6 @@
 import hashlib
 import json
+from base64 import encode
 from datetime import datetime
 from pathlib import Path
 from time import sleep
@@ -189,7 +190,7 @@ def save_new_base_line(dir_path):
 
         with open("registry.json", "r", encoding="utf-8") as file:
             registry = json.load(file)
-        new_baseline = {"name": str(dir_path.name), "path": str(dir_path), "JSON Snapshot": str(snapshot_path)}
+        new_baseline = {"name": str(dir_path.name), "path": str(dir_path), "snapshot": str(snapshot_path)}
         registry.get("directories").append(new_baseline)
         with open("registry.json", "w" , encoding="utf-8") as file:
             json.dump(registry, file, indent=4)
@@ -224,6 +225,19 @@ returns:
 def load_read_base_line():
     return None
 def delete_base_line(dir_path):
+    dir_path = check_path_validity("dir",dir_path)
+    with open(registry_directory,"r", encoding="utf-8") as file:
+        registry = json.load(file)
+    for index,item in enumerate(registry.get("directories")):
+        if item.get("path") == str(dir_path):
+            snapshot_path = item["snapshot"]
+            path_snap = Path(snapshot_path)
+            path_snap.unlink()
+            print("Snapshot unlinked")
+            registry.get("directories").pop(index)
+            print("registry baseline deleted")
+    with open(registry_directory,"w", encoding="utf-8") as file:
+        json.dump(registry,file,indent=4)
     return None
 def update_base_line(dir_path):
     return None
@@ -239,15 +253,17 @@ returns:
 
 whether the two hashes are equal and return a dictionary of which files no longer equal their previous baseline hashes
 """
-def compare_base_line():
+def compare_base_line(dir_path):
     return None
 
 
 
 
 
-start_up()
-save_new_base_line(r"C:\Users\jmchi\PycharmProjects\File Integrity Monitor\Testing")
+# start_up()
+# save_new_base_line(r"C:\Users\jmchi\PycharmProjects\File Integrity Monitor\Testing")
+# sleep(15)
+# delete_base_line(r"C:\Users\jmchi\PycharmProjects\File Integrity Monitor\Testing")
 # sleep(15)
 # registry_directory.unlink()
 

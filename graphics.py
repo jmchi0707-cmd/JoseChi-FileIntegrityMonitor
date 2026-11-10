@@ -67,10 +67,13 @@ def application():
             super().__init__(parent, *args, **kwargs)
             self.columnconfigure(0, weight=1)
             self.rowconfigure(0, weight=1)
-            radio = ttk.Radiobutton(self, text=f"({CustomCard.classAmount})PATH: ", value=CustomCard.classAmount, variable=selectedCard, style="Custom.TRadiobutton")
-            radio.pack(side=LEFT, anchor="w", expand=True)
+            self.radio = ttk.Radiobutton(self, text=f"({CustomCard.classAmount})PATH: ", value=CustomCard.classAmount, variable=selectedCard, style="Custom.TRadiobutton")
+            self.radio.pack(side=LEFT, anchor="w", expand=True)
             CustomCard.increment()
-        
+
+        def updateText(self, intext):
+            self.radio.configure(text=intext)
+            print("Applied Changes")
         @classmethod
         def increment(self):
             CustomCard.classAmount += 1
@@ -87,6 +90,11 @@ def application():
         (METHOD) UPDATE:
         Check JSON Files For Changes in Data and such
         """
+        for base in baselines:
+            card = base[0]
+            djson = base[1]
+            card.updateText(djson["path"])
+
         print("update")
 
     def onMouseWheel(event):
@@ -119,8 +127,21 @@ def application():
         Handles the addition of a new baseline
         """
         print("Add")
-        baselines.append(CustomCard(frameCanvas, relief="groove", borderwidth=2))
-        baselines[len(baselines)-1].pack(fill="x", expand=True)
+        path = ".//Testing//practice.json"
+        data = {}
+
+        try:
+            with open(path) as file:
+                data = json.load(file)
+        except FileNotFoundError:
+            print("Error: File not found")
+        except json.JSONDecodeError:
+            print("Error: JSON could not be decoded, invalid json format")
+
+        card = CustomCard(frameCanvas, relief="groove", borderwidth=2)
+        baselines.append((card,data))
+        print(card)
+        baselines[len(baselines)-1][0].pack(fill="x", expand=True)
         update()
 
     def removeHandler():
@@ -131,7 +152,7 @@ def application():
         print("Remove")
         temp = baselines.pop()
         CustomCard.decrement()
-        temp.destroy()
+        temp[0].destroy()
         update()
 
     def nextHandler():
@@ -152,19 +173,39 @@ def application():
 
     def folderGetHandler():
         """
+        Currently Inoperable Due to Main being in a different branch
         (METHOD) HANDLE FOLDER PATH METHOD:
         This method handles the folder path when picked with open function file explorer
         Once a folder is picked it will save the path in the folder_path_storage
         """
-        print("Getting Folder")
-        path = filedialog.askdirectory()
-        if path:
-            folder_path_storage["path"] = path
-            path = str(path).split("/")[::-1]
-            status_label.config(text=f"{path[0]}")
-            print(f"Variable updated securely: {folder_path_storage['path']}")
-        else:
-            status_label.config(text=f"None")
+        print("Getting Folder...")
+        path = None
+        try:
+            path = check_path_validity(filedialog.askdirectory())
+            # Add functionalit for baseline update
+        except ValueError as e:
+            print(e)
+        except TypeError as e:
+            print(e)
+        except FileExistsError as e:
+            print(e)
+        except IsADirectoryError as e:
+            print(e)
+        except FileNotFoundError as e:
+            print(e)
+        except Exception:
+            print("Unknown Error has occurred")
+        finally:
+            status_label.config(text=f"{path if path else "None"}")
+        #if path:
+            #folder_path_storage["path"] = path
+#            rev_path = str(path).split("/")[::-1]
+#            status_label.config(text=f"{rev_path[0]}")
+#            print(f"Variable updated securely: {path}")
+#            return path
+#        else:
+#            status_label.config(text=f"None")
+#            return None
 
     
     # Menubar Setup

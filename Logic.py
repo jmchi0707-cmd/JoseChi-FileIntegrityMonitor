@@ -7,6 +7,7 @@ from time import sleep
 script_directory_path =  Path(__file__).resolve().parent
 registry_directory = script_directory_path / "registry.json"
 snapshot_directory = script_directory_path / "snapshots"
+
 """
 Function: Used to determine whether this is the first time program is opened.
 This is determined by checking whether registry.json exists. This file holds
@@ -31,9 +32,10 @@ nothing
 """
 def start_up():
     if registry_directory.is_file():
-        if check_empty_file(registry_directory):
+        if check_empty_registry():
             print("No saves detected")
-        print("Existing Saves detected")
+        else:
+            print("Existing Saves detected")
     else:
         print("New User Detected")
         print("Creating registry.json")
@@ -76,8 +78,16 @@ def check_empty_file(file_path):
         return True
     else:
         return False
-
-
+# empty registry hash = 916697a6b5f17839624ff7776bedcf396424985b1d1cbb406de65e22060eedf1
+def check_empty_registry():
+    hasher = hashlib.sha256()
+    empty_registry_hash = "916697a6b5f17839624ff7776bedcf396424985b1d1cbb406de65e22060eedf1"
+    with open(registry_directory,"rb") as file:
+        hasher.update(file.read())
+        if empty_registry_hash == hasher.hexdigest():
+            return True
+        else:
+            return False
 
 
 
@@ -186,26 +196,31 @@ def save_new_base_line(dir_path):
     if not check_baseline_exist(dir_path.name):
         #makes snapshot_path object
         snapshot_path = snapshot_directory / f"{dir_path.name}_snapshot.json"
+        #makes baseline in registry
         registry = load_registry()
         new_baseline = {"name": str(dir_path.name), "path": str(dir_path), "snapshot": str(snapshot_path)}
         registry.get("directories").append(new_baseline)
         with open("registry.json", "w" , encoding="utf-8") as file:
             json.dump(registry, file, indent=4)
-
-        snapshot = hash_directory(dir_path)
-        date_stats = datetime.now()
-        snapshot["time_stamp"] = str(date_stats)
-        snapshot_path.touch()
-        with open(snapshot_path, "w", encoding="utf-8") as file:
-            json.dump(snapshot,file,indent=4)
+        #makes snapshot directory and saves it
+        new_snapshot(dir_path)
 
     else:
         raise LookupError("baseline already exist")
 
 
+def new_snapshot(dir_path):
+    dir_path = check_path_validity("dir", dir_path)
+    snapshot_path = snapshot_directory / f"{dir_path.name}_snapshot.json"
+    snapshot = hash_directory(dir_path)
+    date_stats = datetime.now()
+    snapshot["time_stamp"] = str(date_stats)
+    snapshot_path.touch()
+    with open(snapshot_path, "w", encoding="utf-8") as file:
+        json.dump(snapshot, file, indent=4)
+
 def check_baseline_exist(dir_name:str):
-    with open("registry.json", "r", encoding="utf-8") as file:
-        registry = json.load(file)
+    registry = load_registry()
     for item in registry.get("directories"):
         if item.get("name") == dir_name:
             return True
@@ -223,8 +238,14 @@ def load_registry():
     with open(registry_directory,"r",encoding="utf-8") as file:
         registry = json.load(file)
     return registry
-def load_read_base_line():
-    return None
+def load_read_base_line(dir_name: str):
+    registry = load_registry()
+    for item in registry.get("directories"):
+        if item.get("name") == dir_name:
+            return item
+    else:
+        return None
+
 def delete_base_line(dir_path):
     dir_path = check_path_validity("dir",dir_path)
     registry = load_registry()
@@ -238,9 +259,19 @@ def delete_base_line(dir_path):
             print("registry baseline deleted")
     with open(registry_directory,"w", encoding="utf-8") as file:
         json.dump(registry,file,indent=4)
-    return None
 def update_base_line(dir_path):
-    return None
+    dir_path = check_path_validity("dir", dir_path)
+    if check_baseline_exist(dir_path.name):
+        registry = load_registry()
+        for index, item in enumerate(registry.get("directories")):
+            if item.get("path") == str(dir_path):
+                snapshot_path = item["snapshot"]
+                path_snap = Path(snapshot_path)
+                path_snap.unlink()
+
+        new_snapshot(dir_path)
+    else:
+        raise ValueError("Baseline doesn't exist to update")
 
 
 """
@@ -261,7 +292,10 @@ def compare_base_line(dir_path):
 
 if __name__ == "__main__":
     start_up()
-    save_new_base_line(r"C:\Users\jmchi\PycharmProjects\File Integrity Monitor\Testing")
+
+
+    #"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    #"7476427626496424d348830806504fa064efeb8e67ad5e9f6fce2047a2c0abe8",
     # sleep(15)
     # delete_base_line(r"C:\Users\jmchi\PycharmProjects\File Integrity Monitor\Testing")
     # sleep(15)

@@ -7,6 +7,8 @@ from tkinter import ttk
 from tkinter import filedialog
 import json
 import random
+import temp_module as Logic
+from tkinter import messagebox
 
 
     
@@ -57,6 +59,8 @@ def application():
     #style.configure("retrocolor.TFrame", foreground="white", background="black")
 
     # Inner Class Objects
+    #class Popup():
+
     class CustomCard(ttk.Frame):
         """
         (CLASS) CUSTOM CARD:
@@ -181,37 +185,40 @@ def application():
         print("Getting Folder...")
         path = None
         try:
-            path = check_path_validity("dir",filedialog.askdirectory())
-            if check_baseline_exist(str(path.name)):
+            path = Logic.check_path_validity("dir",filedialog.askdirectory())
+            print("Attained path...")
+            if Logic.check_baseline_exist(str(path.name)):
                 print("Already has this baseline")
-            else
+            else:
                 print("Creating new baseline")
-            # Add functionalit for baseline update
+
         except ValueError as e:
             print(e)
+            messagebox.showwarning(title="Error", message=str(e))
+
         except TypeError as e:
             print(e)
+            messagebox.showwarning(title="Error", message=str(e))
+
         except FileExistsError as e:
             print(e)
+            messagebox.showwarning(title="Error", message=str(e))
+
         except IsADirectoryError as e:
             print(e)
+            messagebox.showwarning(title="Error", message=str(e))
+
         except FileNotFoundError as e:
             print(e)
-        except Exception:
+            messagebox.showwarning(title="Error", message=str(e))
+
+        except Exception as e:
             print("Unknown Error has occurred")
+            messagebox.showwarning(title="Error", message=str(e))
+
         finally:
             status_label.config(text=f"{path if path else "None"}")
-#        if path:
-#            folder_path_storage["path"] = path
-#            rev_path = str(path).split("/")[::-1]
-#            status_label.config(text=f"{rev_path[0]}")
-#            print(f"Variable updated securely: {path}")
-#            return path
-#        else:
-#            status_label.config(text=f"None")
-#            return None
 
-    
     # Menubar Setup
     menubar = Menu(root)    # Apply Menu to the root window
     file_menu = Menu(menubar, tearoff=0)    # Apply menu items to the menubar
@@ -277,6 +284,7 @@ def application():
     # Start Application
     root.mainloop()
 def main():
+    Logic.start_up()
     application()
 
 main()

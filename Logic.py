@@ -1,6 +1,5 @@
 import hashlib
 import json
-from base64 import encode
 from datetime import datetime
 from pathlib import Path
 from time import sleep
@@ -187,9 +186,7 @@ def save_new_base_line(dir_path):
     if not check_baseline_exist(dir_path.name):
         #makes snapshot_path object
         snapshot_path = snapshot_directory / f"{dir_path.name}_snapshot.json"
-
-        with open("registry.json", "r", encoding="utf-8") as file:
-            registry = json.load(file)
+        registry = load_registry()
         new_baseline = {"name": str(dir_path.name), "path": str(dir_path), "snapshot": str(snapshot_path)}
         registry.get("directories").append(new_baseline)
         with open("registry.json", "w" , encoding="utf-8") as file:
@@ -216,18 +213,21 @@ def check_baseline_exist(dir_name:str):
             return False
 """
 Function:
-Reads the baseline of the selected path and idk
+Reads the current state of registry as a python dictionary
 args:
 
-returns:
+returns: python dictionary counterpart of registry.json
 
 """
+def load_registry():
+    with open(registry_directory,"r",encoding="utf-8") as file:
+        registry = json.load(file)
+    return registry
 def load_read_base_line():
     return None
 def delete_base_line(dir_path):
     dir_path = check_path_validity("dir",dir_path)
-    with open(registry_directory,"r", encoding="utf-8") as file:
-        registry = json.load(file)
+    registry = load_registry()
     for index,item in enumerate(registry.get("directories")):
         if item.get("path") == str(dir_path):
             snapshot_path = item["snapshot"]
@@ -259,9 +259,9 @@ def compare_base_line(dir_path):
 
 
 
-if  __name__ == "__Logic__":
+if __name__ == "__main__":
     start_up()
-    # save_new_base_line(r"C:\Users\jmchi\PycharmProjects\File Integrity Monitor\Testing")
+    save_new_base_line(r"C:\Users\jmchi\PycharmProjects\File Integrity Monitor\Testing")
     # sleep(15)
     # delete_base_line(r"C:\Users\jmchi\PycharmProjects\File Integrity Monitor\Testing")
     # sleep(15)

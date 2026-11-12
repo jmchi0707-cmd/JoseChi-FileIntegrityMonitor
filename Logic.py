@@ -79,6 +79,9 @@ def check_empty_file(file_path):
     else:
         return False
 # empty registry hash = 916697a6b5f17839624ff7776bedcf396424985b1d1cbb406de65e22060eedf1
+"""
+
+"""
 def check_empty_registry():
     hasher = hashlib.sha256()
     empty_registry_hash = "916697a6b5f17839624ff7776bedcf396424985b1d1cbb406de65e22060eedf1"
@@ -208,7 +211,9 @@ def save_new_base_line(dir_path):
     else:
         raise LookupError("baseline already exist")
 
+"""
 
+"""
 def new_snapshot(dir_path):
     dir_path = check_path_validity("dir", dir_path)
     snapshot_path = snapshot_directory / f"{dir_path.name}_snapshot.json"
@@ -218,7 +223,9 @@ def new_snapshot(dir_path):
     snapshot_path.touch()
     with open(snapshot_path, "w", encoding="utf-8") as file:
         json.dump(snapshot, file, indent=4)
+"""
 
+"""
 def check_baseline_exist(dir_name:str):
     registry = load_registry()
     for item in registry.get("directories"):
@@ -238,6 +245,11 @@ def load_registry():
     with open(registry_directory,"r",encoding="utf-8") as file:
         registry = json.load(file)
     return registry
+
+
+"""
+
+"""
 def load_read_base_line(dir_name: str):
     registry = load_registry()
     for item in registry.get("directories"):
@@ -245,7 +257,9 @@ def load_read_base_line(dir_name: str):
             return item
     else:
         return None
+"""
 
+"""
 def delete_base_line(dir_path):
     dir_path = check_path_validity("dir",dir_path)
     registry = load_registry()
@@ -259,6 +273,9 @@ def delete_base_line(dir_path):
             print("registry baseline deleted")
     with open(registry_directory,"w", encoding="utf-8") as file:
         json.dump(registry,file,indent=4)
+"""
+
+"""
 def update_base_line(dir_path):
     dir_path = check_path_validity("dir", dir_path)
     if check_baseline_exist(dir_path.name):
@@ -280,12 +297,19 @@ Function:Compares a snapshot file to the base_line
 args: 
 
 
-returns: 
+returns: A dictionary which holds the whether the hash of the current files are equal or not (True or false) key is the file
+name. 
 
 whether the two hashes are equal and return a dictionary of which files no longer equal their previous baseline hashes
 """
 def compare_base_line(dir_path):
-    return None
+    dir_path = check_path_validity("dir",dir_path)
+    currentHashes = hash_directory(dir_path)
+    with open(load_read_base_line(dir_path.name)["snapshot"], "r", encoding="utf-8") as file:
+        storedHashes = json.load(file)
+
+
+
 
 
 

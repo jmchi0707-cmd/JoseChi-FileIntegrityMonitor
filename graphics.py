@@ -8,6 +8,8 @@ from tkinter import filedialog
 import json
 import random
 import temp_module as Logic
+from components import CustomCard
+from components import CustomDialog
 from tkinter import messagebox
 
 
@@ -57,36 +59,6 @@ def application():
     #style.configure("status.TLabel", foreground="white", background="black")
     #style.configure("status2.TLabel", foreground="#0FFF50", background="black")
     #style.configure("retrocolor.TFrame", foreground="white", background="black")
-
-    # Inner Class Objects
-    #class Popup():
-
-    class CustomCard(ttk.Frame):
-        """
-        (CLASS) CUSTOM CARD:
-        Custom card for baselines
-        """
-        classAmount = 0
-        def __init__(self, parent, *args, **kwargs):
-            super().__init__(parent, *args, **kwargs)
-            self.columnconfigure(0, weight=1)
-            self.rowconfigure(0, weight=1)
-            self.radio = ttk.Radiobutton(self, text=f"({CustomCard.classAmount})PATH: ", value=CustomCard.classAmount, variable=selectedCard, style="Custom.TRadiobutton")
-            self.radio.pack(side=LEFT, anchor="w", expand=True)
-            CustomCard.increment()
-
-        def updateText(self, intext):
-            self.radio.configure(text=intext)
-            print("Applied Changes")
-        @classmethod
-        def increment(self):
-            CustomCard.classAmount += 1
-
-        @classmethod
-        def decrement(self):
-            CustomCard.classAmount -= 1
-            #label = ttk.Label(self, text="PATH: ")
-            #label.pack(side=LEFT, expand=True)
 
     # Updaters
     def update():
@@ -142,7 +114,7 @@ def application():
         except json.JSONDecodeError:
             print("Error: JSON could not be decoded, invalid json format")
 
-        card = CustomCard(frameCanvas, relief="groove", borderwidth=2)
+        card = CustomCard(frameCanvas, selectedCard, relief="groove", borderwidth=2)
         baselines.append((card,data))
         print(card)
         baselines[len(baselines)-1][0].pack(fill="x", expand=True)
@@ -218,6 +190,8 @@ def application():
 
         finally:
             status_label.config(text=f"{path if path else "None"}")
+    def option_handler():
+        temp_dialog = CustomDialog(root)
 
     # Menubar Setup
     menubar = Menu(root)    # Apply Menu to the root window
@@ -228,8 +202,10 @@ def application():
     file_menu.add_command(label="Save")
     file_menu.add_command(label="Save as")
     file_menu.add_separator()
+    file_menu.add_command(label="Options", command=option_handler)
     file_menu.add_command(label="Exit", command=root.destroy)
     menubar.add_cascade(label="File", menu=file_menu)
+    option_menu = Menu(menubar, tearoff = 0)
     root.config(menu=menubar)
     
     # Display setup

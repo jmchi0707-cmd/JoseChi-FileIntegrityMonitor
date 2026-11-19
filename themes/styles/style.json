@@ -1,0 +1,25 @@
+{
+	"dark":{
+		"buttons":{
+			"Default.TButton":{
+				"font":["Arial",12]
+			},
+			"Fancy.TButton":{
+				"font":["Times",12]
+			}
+		},
+		"labels":{
+			"Default.TLabel":{
+				"font":["Recursive", 12]
+			}
+		}
+	},
+
+	"light":{
+
+	},
+
+	"crazy":{
+
+	}
+}

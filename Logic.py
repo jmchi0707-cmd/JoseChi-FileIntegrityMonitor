@@ -91,12 +91,6 @@ def check_empty_registry():
             return True
         else:
             return False
-
-
-
-
-
-
 """
 Function: 
 Used to validate whether a path object or string is a directory or file depending on choice
@@ -212,7 +206,10 @@ def save_new_base_line(dir_path):
         raise LookupError("baseline already exist")
 
 """
-
+function: Helper function used by other functions to create a snapshot of given directory's
+path. Snapshot file contains hash of ever individual file, collective_hash, and timestamp
+arg: the path to the directory which you're making a snapshot of
+return: nothing
 """
 def new_snapshot(dir_path):
     dir_path = check_path_validity("dir", dir_path)
@@ -224,7 +221,12 @@ def new_snapshot(dir_path):
     with open(snapshot_path, "w", encoding="utf-8") as file:
         json.dump(snapshot, file, indent=4)
 """
-
+function: Checks registry.json for a baseline object with the name given as an 
+argument.
+arg:
+dir_name: The name of the baseline you are looking for 
+return:
+returns True if the baseline is in registry.json False if otherwise
 """
 def check_baseline_exist(dir_name:str):
     registry = load_registry()
@@ -234,9 +236,7 @@ def check_baseline_exist(dir_name:str):
     else:
             return False
 """
-Function:
-Reads the current state of registry as a python dictionary
-args:
+Function: Reads the current state of registry as a python dictionary
 
 returns: python dictionary counterpart of registry.json
 
@@ -248,7 +248,11 @@ def load_registry():
 
 
 """
-
+function: Loads the baseline object using the name from registry.json
+args:
+dir_name: name of the registry you are looking for 
+return:
+returns the baseline object with the same name as the dir_name argument
 """
 def load_read_base_line(dir_name: str):
     registry = load_registry()
@@ -258,7 +262,9 @@ def load_read_base_line(dir_name: str):
     else:
         return None
 """
-
+function: deletes the baseline with the given path 
+arg: dir_path - the path of the directory who's baseline you want to delete
+return: nothing
 """
 def delete_base_line(dir_path):
     dir_path = check_path_validity("dir",dir_path)
@@ -274,7 +280,9 @@ def delete_base_line(dir_path):
     with open(registry_directory,"w", encoding="utf-8") as file:
         json.dump(registry,file,indent=4)
 """
-
+function: updates a baseline through deleting old snapshot file and making an new one
+args: dir_path - the path of the directory who's snapshot you want to update
+return: nothing
 """
 def update_base_line(dir_path):
     dir_path = check_path_validity("dir", dir_path)
@@ -294,7 +302,7 @@ def update_base_line(dir_path):
 """
 Function:Compares a snapshot file to the base_line 
 
-args: 
+args: dir_path - the path to the directory to who's baseline you want to delete
 
 
 returns: A dictionary which holds the whether the hash of the current files are equal or not (True or false) key is the file
@@ -307,23 +315,44 @@ def compare_base_line(dir_path):
     currentHashes = hash_directory(dir_path)
     with open(load_read_base_line(dir_path.name)["snapshot"], "r", encoding="utf-8") as file:
         storedHashes = json.load(file)
+    storedHashes.pop("time_stamp")
+
+    comparison_dictionary = {
+
+    }
+
+    if currentHashes["collective_hash"] != storedHashes["collective_hash"]:
+        comparison_dictionary["Any_change"] = "True"
+        storedHashes.pop("collective_hash")
+        currentHashes.pop("collective_hash")
+        #checks for keys in currentHashes to collectiveHashes
+        #Can spot changes or no changes, and new files
+        for key,value in currentHashes.items():
+            if key in storedHashes.keys():
+                if currentHashes.get(key) == storedHashes.get(key):
+                    comparison_dictionary[key] = "No Modification"
+                    print(f"{key}: {comparison_dictionary[key]}")
+                else:
+                    comparison_dictionary[key] = "Modified"
+                    print(f"{key}: {comparison_dictionary[key]}")
+            else:
+                comparison_dictionary[key] = "Added"
+                print(f"{key}: {comparison_dictionary[key]}")
+        #Checks for keys in storedHashes in collectiveHashes
+        #if a key is mising then it was deleted
+        #deletions can not be detected in other comparison
+        for key,value in storedHashes.items():
+            if key not in currentHashes.keys():
+                comparison_dictionary[key] = "Deleted"
+                print(f"{key}: {comparison_dictionary[key]}")
+    else:
+        comparison_dictionary["Any_change"] = "False"
+        print("No changes between new and baseline")
 
 
-
-
-
-
-
-if __name__ == "__main__":
-    start_up()
-
-
-    #"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-    #"7476427626496424d348830806504fa064efeb8e67ad5e9f6fce2047a2c0abe8",
-    # sleep(15)
-    # delete_base_line(r"C:\Users\jmchi\PycharmProjects\File Integrity Monitor\Testing")
-    # sleep(15)
-    # registry_directory.unlink()
+# if __name__ == "__main__":
+#     start_up()
+#     compare_base_line(r"C:\Users\jmchi\PycharmProjects\File Integrity Monitor\Testing")
 
 
 

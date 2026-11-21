@@ -42,8 +42,12 @@ individual hashes - hashes of each file in the folder having its a relative_path
 if directory when comparing isn't there then prompt user for the directories new location or to cancel
 
 
+registry.json
+{
+    "directories": [
 
-
+    ]
+}
 
 1- Ask if wanting to check previously snapped directory or monitor new directory
 if its a new user

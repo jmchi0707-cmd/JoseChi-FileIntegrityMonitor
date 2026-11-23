@@ -1,17 +1,55 @@
 {
 	"dark":{
-		"buttons":{
-			"Default.TButton":{
-				"font":["Arial",12]
-			},
-			"Fancy.TButton":{
-				"font":["Times",12]
-			}
+		"root":{
+
+			"background":"#303030"
 		},
-		"labels":{
-			"Default.TLabel":{
-				"font":["Recursive", 12]
-			}
+
+		"Default.TFrame":{
+			"borderwidth":2,
+			"relief":"groove",
+			"foreground":"#FFFFFF",
+			"background":"#303030",
+			"bordercolor":"#000000"
+		},
+
+		"Default.TButton":{
+			"font":["Arial",12],
+			"foreground":"#FFFFFF",
+			"background":"#303030",
+			"bordercolor":"#000000"
+
+		},
+		"Fancy.TButton":{
+			"font":["Times",12],
+			"foreground":"#FFFFFF",
+			"background":"#303030",
+			"bordercolor":"#000000"
+
+
+		},
+
+		"Default.TLabel":{
+			"font":["Recursive", 12],
+			"foreground":"#FFFFFF",
+			"background":"#303030",
+			"bordercolor":"#000000"
+
+		},
+		"Fancy.TLabel":{
+			"font":["Times",18],
+			"foreground":"#FF073A",
+			"background":"#303030",
+			"bordercolor":"#000000"
+
+		},
+
+		"Card.TRadiobutton":{
+			"font":["Roboto", 16],
+			"foreground":"#FFFFFF",
+			"background":"#303030",
+			"bordercolor":"#000000"
+
 		}
 	},
 

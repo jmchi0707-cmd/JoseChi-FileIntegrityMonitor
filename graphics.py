@@ -8,6 +8,7 @@ from tkinter import filedialog
 import json
 import random
 import temp_module as Logic
+from themes import StyleParser
 from components import CustomCard
 from components import CustomDialog
 from tkinter import messagebox
@@ -53,12 +54,16 @@ def application():
     selectedCard = IntVar(value=-1)
 
     # Style setup
-    style = ttk.Style()
-    style.configure("Custom.TRadiobutton", font=("Segoe UI", 14, "bold"))
-    style.configure("Custom.TLabel", font=("Segoe UI", 14, "bold"))
+    #style = ttk.Style()
+    #style.configure("Custom.TRadiobutton", font=("Segoe UI", 14, "bold"))
+    #style.configure("Custom.TLabel", font=("Segoe UI", 14, "bold"))
     #style.configure("status.TLabel", foreground="white", background="black")
     #style.configure("status2.TLabel", foreground="#0FFF50", background="black")
     #style.configure("retrocolor.TFrame", foreground="white", background="black")
+
+    style = StyleParser()
+    style.load("dark")
+    style.apply_root(root, "dark")
 
     # Updaters
     def update():
@@ -114,7 +119,7 @@ def application():
         except json.JSONDecodeError:
             print("Error: JSON could not be decoded, invalid json format")
 
-        card = CustomCard(frameCanvas, selectedCard, relief="groove", borderwidth=2)
+        card = CustomCard(frameCanvas, selectedCard, relief="groove", borderwidth=2, style="Default.TFrame")
         baselines.append((card,data))
         print(card)
         baselines[len(baselines)-1][0].pack(fill="x", expand=True)
@@ -209,9 +214,9 @@ def application():
     root.config(menu=menubar)
     
     # Display setup
-    frame1 = ttk.Frame(root, padding=10)
-    frame2 = ttk.Frame(root, padding=10, relief= "groove", style = "")
-    frame3 = ttk.Frame(root, padding=10, relief= "groove", style = "")
+    frame1 = ttk.Frame(root, padding=10, style="Default.TFrame")
+    frame2 = ttk.Frame(root, padding=10, relief= "groove", style = "Default.TFrame")
+    frame3 = ttk.Frame(root, padding=10, relief= "groove", style = "Default.TFrame")
 
     canvas = Canvas(root, highlightthickness=0)
     scrollbarCanvas = ttk.Scrollbar(root, orient="vertical", command=canvas.yview)
@@ -228,7 +233,7 @@ def application():
     canvas.bind_all("<MouseWheel>", on_mouse_wheel)
     
     # FRAME 1 CONTENT
-    label = ttk.Label(frame1, text="INFORMATION:", style="Custom.TLabel")
+    label = ttk.Label(frame1, text="INFORMATION:", style="Fancy.TLabel")
     status_label = ttk.Label(frame1, text="None")
     label.pack(fill=BOTH, expand=False)
     status_label.pack(side=LEFT, fill=BOTH, expand=True)

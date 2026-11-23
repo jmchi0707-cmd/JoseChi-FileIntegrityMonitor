@@ -1,17 +1,36 @@
 import json
 import os
+from tkinter import ttk
 from pathlib import Path
 
 class StyleParser:
     def __init__(self):
+        self.style = ttk.Style()
+
         self.script_path = Path(__file__).resolve().parent / "styles/style.json"
-        if not script_path.exists():
+        if not self.script_path.exists():
             print("Unable to find style directory!!!")
             raise FileNotFoundError
+        print("Style JSON found!")
 
-    def load_style(self, style_name="dark"):
-        data = json.load(self.script_path)
+    def load(self, style_name="dark"):
+        print("Loading Styles")
+
+        with open(self.script_path) as file:
+            data = json.load(file)
+
         chosen_theme = data[style_name]
-        for x in chosen_theme.keys()
-            match x:
-                case "buttons":
+
+        for name, opts in chosen_theme.items():
+            if "font" in opts:
+                opts["font"] = tuple(opts["font"])
+            print(self.style.configure(name, **opts))       # Sets up the styles
+
+        print("Styles Loaded")
+
+    def apply_root(self, root, theme_name="dark"):
+        with open(self.script_path) as file:
+            data = json.load(file)
+
+        root_options = data[theme_name].get("root", {})
+        root.configure(**root_options)

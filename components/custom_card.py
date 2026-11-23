@@ -10,7 +10,7 @@ class CustomCard(ttk.Frame):
             super().__init__(parent, *args, **kwargs)
             self.columnconfigure(0, weight=1)
             self.rowconfigure(0, weight=1)
-            self.radio = ttk.Radiobutton(self, text=f"({CustomCard.classAmount})PATH: ", value=CustomCard.classAmount, variable=selectedCard, style="Custom.TRadiobutton")
+            self.radio = ttk.Radiobutton(self, text=f"({CustomCard.classAmount})PATH: ", value=CustomCard.classAmount, variable=selectedCard, style="Card.TRadiobutton")
             self.radio.pack(side=LEFT, anchor="w", expand=True)
             CustomCard.increment()
 

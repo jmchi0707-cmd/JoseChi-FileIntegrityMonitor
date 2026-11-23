@@ -5,10 +5,10 @@ and for user convenience. Make sure to keep time stamp of when baseline was crea
 the hash as the value
 3- Compare baseline and new hash to detect changes and report if change detected
 
-Topics to research:
+Neccessary Topics to research:
 1- JSON files
 2- JSON snapshots
-3- stableIDs
+3- Registry Design Pattern
 4- tkinter
 I'd like to make a json file which holds the monitor directory paths
  as saves and has time stamps for users to select and choose either to
@@ -16,9 +16,38 @@ I'd like to make a json file which holds the monitor directory paths
    a baseline to check then we'll use the key of the key-value pair of
     the baseline they selected to check a folder containing multiple
      JSON files each containing the hash of an entire directory
-
+ Future Features:
+ Stable ID
+ Alphabetical Order sorting for JSON
+ Alphabetical Order binary searc
 Layers:
-registry.json - holds previously saved directories
+registry.json: holds previously saved directories through a JSON file which uses object lists and list comprehension
+to store values to do with every directory. These values that are stored are:
+name- Name of the directory
+path- path of the folder
+active Snapshot - Location of the snapshot of that directory
+
+
+directory_snapshot:
+path- path to the dictionary
+time_stamp - when the snapshot was taken
+collective_hash - sum of all the hashes of all the files in the folder/directory (This is hopefully helpful for a little
+optimization so we don't have to check the entire directory again to see if any one file changed we can just compare the
+total hash of the baseline to the total hash to the total hash of the snapshot to save time if they are the same instead
+of searching for a discrepancy one by one)
+individual hashes - hashes of each file in the folder having its a relative_path-hash pair for a key-value pair
+
+
+
+if directory when comparing isn't there then prompt user for the directories new location or to cancel
+
+
+registry.json
+{
+    "directories": [
+
+    ]
+}
 
 1- Ask if wanting to check previously snapped directory or monitor new directory
 if its a new user

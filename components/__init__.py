@@ -1,2 +1,2 @@
 from .custom_card import CustomCard
-from .custom_dialog import CustomDialog
+from .custom_dialog import StyleDialog

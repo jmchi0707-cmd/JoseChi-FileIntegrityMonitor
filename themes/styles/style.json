@@ -5,6 +5,14 @@
 			"background":"#303030"
 		},
 
+		"Default.Canvas":{
+			"borderwidth":2,
+			"relief":"groove",
+			"foreground":"#FFFFFF",
+			"background":"#303030",
+			"bordercolor":"#000000"
+		},
+
 		"Default.TFrame":{
 			"borderwidth":2,
 			"relief":"groove",
@@ -55,6 +63,65 @@
 
 	"light":{
 
+		"root":{
+
+			"background":"#303030"
+		},
+
+		"Default.Canvas":{
+			"borderwidth":2,
+			"relief":"groove",
+			"foreground":"#FFFFFF",
+			"background":"#303030",
+			"bordercolor":"#FFFFFF"
+		},
+
+		"Default.TFrame":{
+			"borderwidth":2,
+			"relief":"groove",
+			"foreground":"#FFFFFF",
+			"background":"#303030",
+			"bordercolor":"#FFFFFF"
+		},
+
+		"Default.TButton":{
+			"font":["Arial",12],
+			"foreground":"#FFFFFF",
+			"background":"#303030",
+			"bordercolor":"#FFFFFF"
+
+		},
+		"Fancy.TButton":{
+			"font":["Times",12],
+			"foreground":"#FFFFFF",
+			"background":"#303030",
+			"bordercolor":"#FFFFFF"
+
+
+		},
+
+		"Default.TLabel":{
+			"font":["Recursive", 12],
+			"foreground":"#FFFFFF",
+			"background":"#303030",
+			"bordercolor":"#FFFFFF"
+
+		},
+		"Fancy.TLabel":{
+			"font":["Times",18],
+			"foreground":"#FF073A",
+			"background":"#303030",
+			"bordercolor":"#FFFFFF"
+
+		},
+
+		"Card.TRadiobutton":{
+			"font":["Roboto", 16],
+			"foreground":"#FFFFFF",
+			"background":"#303030",
+			"bordercolor":"#FFFFFF"
+
+		}
 	},
 
 	"crazy":{

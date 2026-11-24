@@ -1,12 +1,19 @@
 from tkinter import *
 from tkinter import ttk
-class CustomDialog(Toplevel):
-    def __init__(self, parent, title="Custom Dialog"):
+from themes import StyleParser
+class StyleDialog(Toplevel):
+    def __init__(self, parent, title="Custom Dialog", style_manager=None):
         super().__init__(parent)
         self.title(title)
         self.geometry("500x500")
         self.resizable(False, False)
         self.result = None
+
+        # Important variables
+        self.style_manager = style_manager
+        # Variables
+        self.chosen_style = StringVar()
+        
 
         self.transient(parent)
         self.grab_set()
@@ -21,7 +28,8 @@ class CustomDialog(Toplevel):
         form.grid(row = 0, column = 0, sticky="nsew")
         ttk.Label(form, text = "Options").pack(fill="x")
         ttk.Label(form, text = "Style").pack(anchor="w", fill="x", expand=True)
-        ttk.Entry(form).pack(anchor="w", fill="x", expand=True)
+        ttk.Combobox(form, textvariable=self.chosen_style, values=("dark","light")).pack(anchor="w", fill="x", expand=True)
+        #ttk.Entry(form).pack(anchor="w", fill="x", expand=True)
         ttk.Label(form, text = "Font Size").pack(anchor="w", fill="x", expand=True)
         ttk.Scale(form, from_=1, to=100).pack(anchor="w", fill="x", expand=True)
         labels_frame = ttk.Frame(form, height=10)
@@ -39,7 +47,13 @@ class CustomDialog(Toplevel):
         buttons = ttk.Frame(frame, padding = 20)
         buttons.grid(row = 1, column = 0, sticky="nsew")
         ttk.Button(buttons, text="Cancel", command=self.on_cancel).pack(side="right")
+        ttk.Button(buttons, text="Apply", command=self.on_apply).pack(side="right")
         ttk.Button(buttons, text="Save", command=lambda: print("Hello")).pack(side="right")
+
+    def on_apply(self):
+        # Package any custom data you want to return
+        self.style_manager.load_style(self.chosen_style)
+
 
     def on_submit(self):
         # Package any custom data you want to return

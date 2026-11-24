@@ -10,7 +10,7 @@ import random
 import temp_module as Logic
 from themes import StyleParser
 from components import CustomCard
-from components import CustomDialog
+from components import StyleDialog
 from tkinter import messagebox
 
 
@@ -196,7 +196,7 @@ def application():
         finally:
             status_label.config(text=f"{path if path else "None"}")
     def option_handler():
-        temp_dialog = CustomDialog(root)
+        temp_dialog = StyleDialog(root)
 
     # Menubar Setup
     menubar = Menu(root)    # Apply Menu to the root window

@@ -22,15 +22,23 @@ class StyleParser:
         chosen_theme = data[style_name]
 
         for name, opts in chosen_theme.items():
+
             if "font" in opts:
                 opts["font"] = tuple(opts["font"])
+
+            if "Canvas" in name:
+                canvas
             print(self.style.configure(name, **opts))       # Sets up the styles
 
         print("Styles Loaded")
 
     def apply_root(self, root, theme_name="dark"):
+        print("Applying root...")
         with open(self.script_path) as file:
             data = json.load(file)
-
+        print(data)
         root_options = data[theme_name].get("root", {})
+        print(data[theme_name])
+        print(data[theme_name].get("root",{}))
         root.configure(**root_options)
+        print("Applied Root")

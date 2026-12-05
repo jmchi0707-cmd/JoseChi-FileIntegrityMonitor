@@ -1,125 +1,56 @@
 {
-	"dark":{
+
+	"main":{
+
 		"root":{
 
-			"background":"#303030"
-		},
-
-		"Default.Canvas":{
-			"borderwidth":2,
-			"relief":"groove",
-			"foreground":"#FFFFFF",
-			"background":"#303030",
-			"bordercolor":"#000000"
+			"background":"#FFFFFF"
 		},
 
 		"Default.TFrame":{
 			"borderwidth":2,
 			"relief":"groove",
-			"foreground":"#FFFFFF",
-			"background":"#303030",
+			"foreground":"#000000",
+			"background":"#FFFFFF",
 			"bordercolor":"#000000"
 		},
 
 		"Default.TButton":{
-			"font":["Arial",12],
-			"foreground":"#FFFFFF",
-			"background":"#303030",
+			"font":["Arial", 12, "bold"],
+			"foreground":"#000000",
+			"background":"#FFFFFF",
 			"bordercolor":"#000000"
 
 		},
 		"Fancy.TButton":{
-			"font":["Times",12],
-			"foreground":"#FFFFFF",
-			"background":"#303030",
+			"font":["Times",12, "bold"],
+			"foreground":"#000000",
+			"background":"#FFFFFF",
 			"bordercolor":"#000000"
 
 
 		},
 
 		"Default.TLabel":{
-			"font":["Recursive", 12],
-			"foreground":"#FFFFFF",
-			"background":"#303030",
+			"font":["Recursive", 12, "plain"],
+			"foreground":"#000000",
+			"background":"#FFFFFF",
 			"bordercolor":"#000000"
 
 		},
 		"Fancy.TLabel":{
-			"font":["Times",18],
+			"font":["Times",18, "bold"],
 			"foreground":"#FF073A",
-			"background":"#303030",
+			"background":"#FFFFFF",
 			"bordercolor":"#000000"
 
 		},
 
 		"Card.TRadiobutton":{
 			"font":["Roboto", 16],
-			"foreground":"#FFFFFF",
-			"background":"#303030",
+			"foreground":"#000000",
+			"background":"#FFFFFF",
 			"bordercolor":"#000000"
-
-		}
-	},
-
-	"light":{
-
-		"root":{
-
-			"background":"#303030"
-		},
-
-		"Default.Canvas":{
-			"borderwidth":2,
-			"relief":"groove",
-			"foreground":"#FFFFFF",
-			"background":"#303030",
-			"bordercolor":"#FFFFFF"
-		},
-
-		"Default.TFrame":{
-			"borderwidth":2,
-			"relief":"groove",
-			"foreground":"#FFFFFF",
-			"background":"#303030",
-			"bordercolor":"#FFFFFF"
-		},
-
-		"Default.TButton":{
-			"font":["Arial",12],
-			"foreground":"#FFFFFF",
-			"background":"#303030",
-			"bordercolor":"#FFFFFF"
-
-		},
-		"Fancy.TButton":{
-			"font":["Times",12],
-			"foreground":"#FFFFFF",
-			"background":"#303030",
-			"bordercolor":"#FFFFFF"
-
-
-		},
-
-		"Default.TLabel":{
-			"font":["Recursive", 12],
-			"foreground":"#FFFFFF",
-			"background":"#303030",
-			"bordercolor":"#FFFFFF"
-
-		},
-		"Fancy.TLabel":{
-			"font":["Times",18],
-			"foreground":"#FF073A",
-			"background":"#303030",
-			"bordercolor":"#FFFFFF"
-
-		},
-
-		"Card.TRadiobutton":{
-			"font":["Roboto", 16],
-			"foreground":"#FFFFFF",
-			"background":"#303030",
-			"bordercolor":"#FFFFFF"
 
 		}
 	},

@@ -351,7 +351,7 @@ def compare_base_line(dir_path):
 
 
 # if __name__ == "__main__":
-#     start_up()
+# start_up()
 
 
 

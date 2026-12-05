@@ -7,7 +7,7 @@ from tkinter import ttk
 from tkinter import filedialog
 import json
 import random
-import temp_module as Logic
+import logic
 from themes import StyleParser
 from components import CustomCard
 from components import StyleDialog
@@ -21,6 +21,7 @@ def test():
     TEST METHOD:
     A simple method to test features that have any actions such as buttons
     """
+    logic.start_up()
     RED = "\033[31m"
     GREEN = "\033[32m"
     YELLOW = "\033[33m"
@@ -33,6 +34,8 @@ def application():
     APPLICATION METHOD:
     Handles all the application setup and logic
     """
+    # Startup Check
+
     # Important Variables
     folder_path_storage = {}
     displays = []
@@ -62,8 +65,8 @@ def application():
     #style.configure("retrocolor.TFrame", foreground="white", background="black")
 
     style = StyleParser()
-    style.load("dark")
-    style.apply_root(root, "dark")
+    style.load()
+    style.apply_root(root)
 
     # Updaters
     def update():
@@ -162,9 +165,9 @@ def application():
         print("Getting Folder...")
         path = None
         try:
-            path = Logic.check_path_validity("dir",filedialog.askdirectory())
+            path = logic.check_path_validity("dir",filedialog.askdirectory())
             print("Attained path...")
-            if Logic.check_baseline_exist(str(path.name)):
+            if logic.check_baseline_exist(str(path.name)):
                 print("Already has this baseline")
             else:
                 print("Creating new baseline")
@@ -265,7 +268,7 @@ def application():
     # Start Application
     root.mainloop()
 def main():
-    Logic.start_up()
+    logic.start_up()
     application()
 
 main()

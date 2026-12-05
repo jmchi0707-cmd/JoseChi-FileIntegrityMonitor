@@ -13,13 +13,16 @@ class StyleParser:
             raise FileNotFoundError
         print("Style JSON found!")
 
-    def load(self, style_name="dark"):
+    def load(self, style_name="main"):
         print("Loading Styles")
 
         with open(self.script_path) as file:
             data = json.load(file)
 
-        chosen_theme = data[style_name]
+            if style_name == "main":
+                chosen_theme = data[style_name]
+            else:
+                raise ValueError
 
         for name, opts in chosen_theme.items():
 
@@ -32,7 +35,7 @@ class StyleParser:
 
         print("Styles Loaded")
 
-    def apply_root(self, root, theme_name="dark"):
+    def apply_root(self, root, theme_name="main"):
         print("Applying root...")
         with open(self.script_path) as file:
             data = json.load(file)

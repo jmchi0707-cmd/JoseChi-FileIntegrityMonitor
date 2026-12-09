@@ -150,7 +150,6 @@ returns: a dictionary with at the end with the collective-hash. key being the re
 """
 def hash_directory(dir_path):
     dir_path = check_path_validity("dir",dir_path)
-    hasher = hashlib.sha256()
     collective_hash = ""
     hash_dictionary = {
 
@@ -158,6 +157,7 @@ def hash_directory(dir_path):
 
     for child in dir_path.iterdir():
         if child.is_file():
+            hasher = hashlib.sha256()
             with open(child,'rb') as file:
                 while True:
                     data = file.read(65536)
@@ -350,9 +350,11 @@ def compare_base_line(dir_path):
         print("No changes between new and baseline")
 
 
-# if __name__ == "__main__":
-#     start_up()
-
-
+if __name__ == "__main__":
+    start_up()
+    compare_base_line(r"C:\Users\jmchi\PycharmProjects\File Integrity Monitor\Testing")
+    update_base_line(r"C:\Users\jmchi\PycharmProjects\File Integrity Monitor\Testing")
+    compare_base_line(r"C:\Users\jmchi\PycharmProjects\File Integrity Monitor\Testing")
+#"90df6e3e21079a4f2151b569a316ccbd0188b6ece62593040c6d6b8abd3aac43"
 
 

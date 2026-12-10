@@ -331,27 +331,29 @@ def compare_base_line(dir_path):
             if key in storedHashes.keys():
                 if currentHashes.get(key) == storedHashes.get(key):
                     comparison_dictionary[key] = "No Modification"
-                    print(f"{key}: {comparison_dictionary[key]}")
+
                 else:
                     comparison_dictionary[key] = "Modified"
-                    print(f"{key}: {comparison_dictionary[key]}")
+
             else:
                 comparison_dictionary[key] = "Added"
-                print(f"{key}: {comparison_dictionary[key]}")
+
         #Checks for keys in storedHashes in collectiveHashes
         #if a key is mising then it was deleted
         #deletions can not be detected in other comparison
         for key,value in storedHashes.items():
             if key not in currentHashes.keys():
                 comparison_dictionary[key] = "Deleted"
-                print(f"{key}: {comparison_dictionary[key]}")
+
+        return comparison_dictionary
     else:
         comparison_dictionary["Any_change"] = "False"
-        print("No changes between new and baseline")
+        return comparison_dictionary
+
 
 
 # if __name__ == "__main__":
-# start_up()
+#     start_up()
 
 
 

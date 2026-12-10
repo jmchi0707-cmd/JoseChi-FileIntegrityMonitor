@@ -8,6 +8,7 @@ from tkinter import filedialog
 import json
 import random
 import logic
+from pathlib import Path
 from themes import StyleParser
 from components import CustomCard
 from components import StyleDialog
@@ -21,7 +22,6 @@ def test():
     TEST METHOD:
     A simple method to test features that have any actions such as buttons
     """
-    logic.start_up()
     RED = "\033[31m"
     GREEN = "\033[32m"
     YELLOW = "\033[33m"
@@ -35,18 +35,31 @@ def application():
     Handles all the application setup and logic
     """
     # Startup Check
+    script_directory_path =  Path(__file__).resolve().parent
+    logic.start_up()
 
     # Important Variables
     folder_path_storage = {}
     displays = []
-    baselines = []
+    baselines = {}
 
     # Window setup
     print("Appstart")
     root = Tk()
     print("Root created")
     root.title("File Integrity Monitor")
-    root.geometry("500x320")
+
+    win_width = 400
+    win_height = 320
+
+    # Calculate center coordinates
+    screen_width = root.winfo_screenwidth()
+    screen_height = root.winfo_screenheight()
+    x = int((screen_width / 2) - (win_width / 2))
+    y = int((screen_height / 2) - (win_height / 2))
+
+    root.geometry(f"{win_width}x{win_height}+{x}+{y}")
+
     root.grid_rowconfigure(0, weight=0)
     root.grid_rowconfigure(1, weight=0)
     root.grid_rowconfigure(2, weight=0)
@@ -54,16 +67,11 @@ def application():
     root.grid_columnconfigure(0, weight=1)
     root.grid_columnconfigure(1, weight=0)
 
-    selectedCard = IntVar(value=-1)
 
-    # Style setup
-    #style = ttk.Style()
-    #style.configure("Custom.TRadiobutton", font=("Segoe UI", 14, "bold"))
-    #style.configure("Custom.TLabel", font=("Segoe UI", 14, "bold"))
-    #style.configure("status.TLabel", foreground="white", background="black")
-    #style.configure("status2.TLabel", foreground="#0FFF50", background="black")
-    #style.configure("retrocolor.TFrame", foreground="white", background="black")
+    # Current Selected Baseline
+    selectedCard = StringVar(value="")
 
+    # Set up style for GUI
     style = StyleParser()
     style.load()
     style.apply_root(root)
@@ -73,11 +81,26 @@ def application():
         """
         (METHOD) UPDATE:
         Check JSON Files For Changes in Data and such
+        If changes are made change the baseline display
         """
-        for base in baselines:
-            card = base[0]
-            djson = base[1]
-            card.updateText(djson["path"])
+
+        # Clear lists
+        for x in baselines.keys():
+            baselines[x].destroy()
+
+        baselines.clear()
+        # Load the registry for info
+        registry = logic.load_registry()
+        #paths = [directory["path"] for directory in registry["directories"]]
+        # List of baslines in JSON
+        temp_baselines  = [ folder for folder in registry["directories"] ]
+        print(registry)
+        for base in temp_baselines:
+            card = CustomCard(frameCanvas, selectedCard, base["name"], relief="groove", borderwidth=2, style="Default.TFrame")
+            card.updateName(base["name"])
+            card.updatePath(base["path"])
+            baselines[base["name"]] = card
+            baselines[base["name"]].pack(fill="x", expand=True)
 
         print("update")
 
@@ -105,27 +128,87 @@ def application():
         print("Canvas width")
         canvas.itemconfigure(canvasWindow, width=event.width)
 
+    def validate_handler():
+        selected_name = selectedCard.get()
+
+        if not selected_name:
+            print("No Card Selected")
+            return
+        
+        path = baselines[selected_name].getPath()
+        print(path)
+
+        if logic.check_baseline_exist(selected_name):
+            print("Testing")
+            compare = logic.compare_base_line(path)
+            print("Testing 2")
+            #print(f"Validated for {selected_name}")
+            #print(f"Hashes: {compare}")
+            print(logic.load_registry())
+        else:
+            print("Failed")
+
+    def snap_handler():
+        selected_name = selectedCard.get()
+        
+        if not selected_name:
+            print("No Card Selected")
+            return
+
+        path = baselines[selected_name].getPath()
+        print(path)
+        
+        if logic.check_baseline_exist(selected_name):
+            logic.update_base_line(path)
+            print(f"Updated snapshot for {selected_name}")
+            print(logic.load_registry())
+        else:
+            print("Failed")
+
     def add_handler():
         """
         (METHOD) ADD HANDLER:
         Handles the addition of a new baseline
+        If a baseline exists do nothing
+        If a baseline does exist create and add to json
+        If any changes update the display
         """
         print("Add")
-        path = ".//Testing//practice.json"
-        data = {}
-
+        # Get directory and check if valid
         try:
-            with open(path) as file:
-                data = json.load(file)
-        except FileNotFoundError:
-            print("Error: File not found")
-        except json.JSONDecodeError:
-            print("Error: JSON could not be decoded, invalid json format")
+            path = logic.check_path_validity("dir",filedialog.askdirectory())
+        except ValueError as e:
+            print(e)
+        except TypeError as e:
+            print(e)
+        except FileExistsError as e:
+            print(e)
+        except IsADirectoryError as e:
+            print(e)
+        except FileNotFoundError as e:
+            print(e)
+        except Exception:
+            print("Unknown Error Found")
+        finally:
+            print("Try Catch End")
 
-        card = CustomCard(frameCanvas, selectedCard, relief="groove", borderwidth=2, style="Default.TFrame")
-        baselines.append((card,data))
-        print(card)
-        baselines[len(baselines)-1][0].pack(fill="x", expand=True)
+        # Check if baselines exists already
+        if logic.check_baseline_exist(str(path)):
+            # Baseline already exists
+            print("Baseline already exists")
+            messagebox.showinfo(title="INFO", message="Baseline Already Exists")
+        else:
+            # Baseline doesn't exist
+            logic.save_new_base_line(path)  # Add the new baseline
+            messagebox.showinfo(title="INFO", message="Baseline Added")
+
+        #card = CustomCard(frameCanvas, selectedCard, relief="groove", borderwidth=2, style="Default.TFrame")
+        #baselines.append((card,data))
+        #print(card)
+        #baselines[len(baselines)-1][0].pack(fill="x", expand=True)
+        # Inform me
+        print("Code has passed")
+
         update()
 
     def remove_handler():
@@ -134,10 +217,25 @@ def application():
         Handles the remove of a baseline
         """
         print("Remove")
-        temp = baselines.pop()
-        CustomCard.decrement()
-        temp[0].destroy()
-        update()
+        selected_name = selectedCard.get()
+
+        if not selected_name:
+            print("No card selected")
+            return
+
+        print(selected_name)
+        if logic.check_baseline_exist(selected_name):
+            print(selected_name)
+            logic.delete_base_line(baselines[selected_name].getPath())
+            temp = baselines.pop(selected_name)
+            temp.destroy()
+
+            print("Done")
+            update()
+        else:
+            print("Failed")
+        #temp = baselines.pop()
+        #CustomCard.decrement()
 
     def next_handler():
         """
@@ -155,66 +253,80 @@ def application():
         print("Prev")
         update()
 
-    def folder_get_handler():
-        """
-        Currently Inoperable Due to Main being in a different branch
-        (METHOD) HANDLE FOLDER PATH METHOD:
-        This method handles the folder path when picked with open function file explorer
-        Once a folder is picked it will save the path in the folder_path_storage
-        """
-        print("Getting Folder...")
-        path = None
-        try:
-            path = logic.check_path_validity("dir",filedialog.askdirectory())
-            print("Attained path...")
-            if logic.check_baseline_exist(str(path.name)):
-                print("Already has this baseline")
-            else:
-                print("Creating new baseline")
+#    def folder_get_handler():
+#        """
+#        Currently Inoperable Due to Main being in a different branch
+#        (METHOD) HANDLE FOLDER PATH METHOD:
+#        This method handles the folder path when picked with open function file explorer
+#        Once a folder is picked it will save the path in the folder_path_storage
+#        """
+#        print("Getting Folder...")
+#        path = None
+#        try:
+#            # Ask user for folder
+#            path = logic.check_path_validity("dir",filedialog.askdirectory())
+#            print("Attained path...")
+#
+#            # Check if baseline for folder exists
+#            if logic.check_baseline_exist(str(path.name)):
+#                # Inform already existing baseline
+#                s = "Already has this baseline"
+#                print(s)
+#                messagebox.showinfo(title="Creating baseline", message=s)
+#            else:
+#                # Create if doesn't exist
+#                s = "Creating new baseline"
+#                print(s)
+#                messagebox.showinfo(title="Creating baseline", message=s)
+#
+#
+#            # Return the path variable to user
+#            return path
+#
+#        except ValueError as e:
+#            print(e)
+#            messagebox.showwarning(title="Error", message=str(e))
+#
+#        except TypeError as e:
+#            print(e)
+#            messagebox.showwarning(title="Error", message=str(e))
+#
+#        except FileExistsError as e:
+#            print(e)
+#            messagebox.showwarning(title="Error", message=str(e))
+#
+#        except IsADirectoryError as e:
+#            print(e)
+#            messagebox.showwarning(title="Error", message=str(e))
+#
+#        except FileNotFoundError as e:
+#            print(e)
+#            messagebox.showwarning(title="Error", message=str(e))
+#
+#        except Exception as e:
+#            print("Unknown Error has occurred")
+#            messagebox.showwarning(title="Error", message=str(e))
+#
+#        finally:
+#            status_label.config(text=f"{path if path else "None"}")
 
-        except ValueError as e:
-            print(e)
-            messagebox.showwarning(title="Error", message=str(e))
-
-        except TypeError as e:
-            print(e)
-            messagebox.showwarning(title="Error", message=str(e))
-
-        except FileExistsError as e:
-            print(e)
-            messagebox.showwarning(title="Error", message=str(e))
-
-        except IsADirectoryError as e:
-            print(e)
-            messagebox.showwarning(title="Error", message=str(e))
-
-        except FileNotFoundError as e:
-            print(e)
-            messagebox.showwarning(title="Error", message=str(e))
-
-        except Exception as e:
-            print("Unknown Error has occurred")
-            messagebox.showwarning(title="Error", message=str(e))
-
-        finally:
-            status_label.config(text=f"{path if path else "None"}")
     def option_handler():
         temp_dialog = StyleDialog(root)
 
-    # Menubar Setup
-    menubar = Menu(root)    # Apply Menu to the root window
-    file_menu = Menu(menubar, tearoff=0)    # Apply menu items to the menubar
-    file_menu.add_command(label="New")  # Add a menu item named "New"
-    file_menu.add_command(label="Open Folder", command=folder_get_handler)    # Adda menut item named "Open" with logic
-    file_menu.add_separator()
-    file_menu.add_command(label="Save")
-    file_menu.add_command(label="Save as")
-    file_menu.add_separator()
-    file_menu.add_command(label="Options", command=option_handler)
-    file_menu.add_command(label="Exit", command=root.destroy)
-    menubar.add_cascade(label="File", menu=file_menu)
-    option_menu = Menu(menubar, tearoff = 0)
-    root.config(menu=menubar)
+#    Menubar Setup
+#    menubar = Menu(root)    # Apply Menu to the root window
+#    file_menu = Menu(menubar, tearoff=0)    # Apply menu items to the menubar
+#    file_menu.add_command(label="New")  # Add a menu item named "New"
+#    file_menu.add_command(label="Open Folder", command=folder_get_handler)    # Adda menut item named "Open" with logic
+#    file_menu.add_separator()
+#    file_menu.add_command(label="Save")
+#    file_menu.add_command(label="Save as")
+#    file_menu.add_separator()
+#    file_menu.add_command(label="Options", command=option_handler)
+#    file_menu.add_command(label="Exit", command=root.destroy)
+#    menubar.add_cascade(label="File", menu=file_menu)
+#    option_menu = Menu(menubar, tearoff = 0)
+#    root.config(menu=menubar)
     
     # Display setup
     frame1 = ttk.Frame(root, padding=10, style="Default.TFrame")
@@ -248,8 +360,8 @@ def application():
     #status_label.pack(side=LEFT, fill=BOTH, expand=True)
 
     buttonNext = ttk.Button( frame2,text = "Check", command=next_handler)
-    buttonPrev = ttk.Button( frame2,text = "Validate", command=prev_handler)
-    buttonAdd = ttk.Button( frame2,text = "Open", command=add_handler)
+    buttonPrev = ttk.Button( frame2,text = "Validate", command=validate_handler)
+    buttonAdd = ttk.Button( frame2,text = "Snap", command=snap_handler)
     buttonSub = ttk.Button( frame2,text = "Delete", command=remove_handler)
     
     for widget in {buttonNext, buttonPrev, buttonAdd, buttonSub}:
@@ -266,9 +378,9 @@ def application():
     buttonSub.pack(side=LEFT, expand=False)
     
     # Start Application
+    update()
     root.mainloop()
 def main():
-    logic.start_up()
     application()
 
 main()

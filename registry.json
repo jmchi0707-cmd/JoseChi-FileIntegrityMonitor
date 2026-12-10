@@ -1,3 +1,9 @@
 {
-    "directories": []
+    "directories": [
+        {
+            "name": "artist",
+            "path": "C:\\artist",
+            "snapshot": "C:\\workspace\\group_projects\\JoseChi-FileIntegrityMonitor\\snapshots\\artist_snapshot.json"
+        }
+    ]
 }

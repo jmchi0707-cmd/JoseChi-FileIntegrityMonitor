@@ -4,10 +4,12 @@
 # The Tools that will be used are the following:
 from tkinter import *
 from tkinter import ttk
+import tkinter as tk
 from tkinter import filedialog
+from tkinter.scrolledtext import ScrolledText
 import json
 import random
-import logic
+import Logic as logic
 from pathlib import Path
 from themes import StyleParser
 from components import CustomCard
@@ -39,6 +41,7 @@ def application():
     logic.start_up()
 
     # Important Variables
+    info = "None"
     folder_path_storage = {}
     displays = []
     baselines = {}
@@ -139,9 +142,25 @@ def application():
         print(path)
 
         if logic.check_baseline_exist(selected_name):
-            print("Testing")
+
             compare = logic.compare_base_line(path)
-            print("Testing 2")
+
+            if compare["Any_change"]:
+                temp = f"{selected_name}:\n"
+
+                for x in compare.items():
+                    temp += str(x) + "\n"
+
+                info_label.configure(state ='normal')
+                info_label.delete("1.0", tk.END)
+                info_label.insert(tk.INSERT, temp)
+                info_label.configure(state ='disabled')
+            else:
+                info_label.configure(state ='normal')
+                info_label.delete("1.0", tk.END)
+                info_label.insert(tk.INSERT, "None")
+                info_label.configure(state ='disabled')
+
             #print(f"Validated for {selected_name}")
             #print(f"Hashes: {compare}")
             print(logic.load_registry())
@@ -349,9 +368,11 @@ def application():
     
     # FRAME 1 CONTENT
     label = ttk.Label(frame1, text="INFORMATION:", style="Fancy.TLabel")
-    status_label = ttk.Label(frame1, text="None")
+    info_label = ScrolledText(frame1, width=40, height=4)
+    info_label.insert(tk.INSERT, "None")
+    info_label.configure(state ='disabled')
     label.pack(fill=BOTH, expand=False)
-    status_label.pack(side=LEFT, fill=BOTH, expand=True)
+    info_label.pack(side=LEFT, fill=BOTH, expand=True)
 
 
     # FRAME 2 CONTENT
@@ -359,18 +380,18 @@ def application():
     #label.pack(side=LEFT, fill=BOTH, expand=True)
     #status_label.pack(side=LEFT, fill=BOTH, expand=True)
 
-    buttonNext = ttk.Button( frame2,text = "Check", command=next_handler)
-    buttonPrev = ttk.Button( frame2,text = "Validate", command=validate_handler)
-    buttonAdd = ttk.Button( frame2,text = "Snap", command=snap_handler)
-    buttonSub = ttk.Button( frame2,text = "Delete", command=remove_handler)
+    #buttonNext = ttk.Button( frame2,text = "Check", command=next_handler)
+    buttonValid = ttk.Button( frame2,text = "Validate", command=validate_handler)
+    buttonSnap = ttk.Button( frame2,text = "Snap", command=snap_handler)
+    #buttonSub = ttk.Button( frame2,text = "Delete", command=remove_handler)
     
-    for widget in {buttonNext, buttonPrev, buttonAdd, buttonSub}:
+    for widget in {buttonSnap, buttonValid}:
         widget.pack(side=LEFT, expand=True, anchor="center")
     # FRAME 3 CONTENT
     label = ttk.Label(frame3, text="Folder Selected:")
-    status_label = ttk.Label(frame3, text="None")
+    #status_label = ttk.Label(frame3, text="None")
     label.pack(side=LEFT, fill=BOTH, expand=False)
-    status_label.pack(side=LEFT, fill=BOTH, expand=True)
+    #status_label.pack(side=LEFT, fill=BOTH, expand=True)
 
     buttonAdd = ttk.Button( frame3,text = "Add", command=add_handler)
     buttonAdd.pack(side=LEFT, expand=False)

@@ -322,7 +322,7 @@ def compare_base_line(dir_path):
     }
 
     if currentHashes["collective_hash"] != storedHashes["collective_hash"]:
-        comparison_dictionary["Any_change"] = "True"
+        comparison_dictionary["Any_change"] = True
         storedHashes.pop("collective_hash")
         currentHashes.pop("collective_hash")
         #checks for keys in currentHashes to collectiveHashes
@@ -347,7 +347,7 @@ def compare_base_line(dir_path):
 
         return comparison_dictionary
     else:
-        comparison_dictionary["Any_change"] = "False"
+        comparison_dictionary["Any_change"] = False
         return comparison_dictionary
 
 

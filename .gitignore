@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local IDE configuration
+.idea/
+.vscode/
+
+# File Integrity Monitor runtime data
+/registry.json
+/snapshots/

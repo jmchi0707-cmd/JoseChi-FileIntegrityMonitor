@@ -1,1 +1,0 @@
-To run the program just run the graphics.py file to start up the application.
